@@ -27,9 +27,12 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
         try:
             for i, parq in enumerate(parq_s, 1):
+                logger.info(f"Number of File to upload {i}")
                 parq_status = Status(parq["blob"])
                 logger.info(f"File to upload {parq['blob']}")
-                az_connection_string = f"DefaultEndpointsProtocol=https;AccountName={parq['az_stroage_acc']};AccountKey={secrets['azur_blob_key']};EndpointSuffix=core.windows.net"
+                az_part1 = f"DefaultEndpointsProtocol=https;AccountName={parq['az_stroage_acc']};"
+                az_part2 = f"AccountKey={secrets['azur_blob_key']};EndpointSuffix=core.windows.net"
+                az_connection_string = az_part1 + az_part2
                 logger.info("Connection string established")
                 upload_to_azure(
                     parq["filepath"],
