@@ -17,7 +17,7 @@ cache:
 lint:
   image: python:3.9-slim
   tags:
-    - docker
+    - k8s
   stage: test
   before_script:
     - python --version
