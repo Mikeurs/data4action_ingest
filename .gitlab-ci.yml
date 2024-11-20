@@ -1,0 +1,84 @@
+stages:
+  - test
+  - build
+
+# Change pip's cache directory to be inside the project directory since we can
+# only cache local items.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PACKAGE_NAME: "dsdi_databricks_ingest"
+
+# https://pip.pypa.io/en/stable/topics/caching/
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+lint:
+  image: python:3.9-slim
+  tags:
+    - docker
+  stage: test
+  before_script:
+    - python --version
+    - pip --version
+    - python -m venv venv
+    - source venv/bin/activate
+    - export PIP_CACHE_DIR=$PIP_CACHE_DIR
+    - pip install -r requirements.txt
+    - pip install pylint
+    - pip install pylint-exit
+    - pip install mypy
+    - mypy --install-types --non-interactive $PACKAGE_NAME
+    - pip list
+  script:
+    - mypy --ignore-missing-imports $PACKAGE_NAME
+    - pylint --rcfile=pyproject.toml $PACKAGE_NAME || pylint-exit --error-fail --warn-fail $?
+
+# Hidden job that doesn't run--jobs below will extend from this
+.docker-build:
+  # Use the official docker image.
+  image: docker:cli
+  tags: 
+    - shell
+  stage: build
+  services:
+    - docker:dind
+  variables:
+    DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  # All branches are tagged with branch/tag name
+  script:
+    - docker build --pull -t "$DOCKER_IMAGE_NAME" .
+    - docker push "$DOCKER_IMAGE_NAME"
+  # Run this job in a branch where a Dockerfile exists
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      exists:
+        - Dockerfile
+
+build-prod:
+  extends: .docker-build
+  environment: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+build-val:
+  extends: .docker-build
+  environment: validation
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+
+build-dev:
+  extends: .docker-build
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "staging" && $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"'
+
+sast:
+  stage: test
+  cache: []
+  script:
+    - /analyzer run
+include:
+- template: Security/SAST.gitlab-ci.yml

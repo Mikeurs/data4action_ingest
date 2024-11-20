@@ -1,0 +1,20 @@
+# Misc working project files
+misc
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VSCode files
+launch.json
+
+# Logs
+sqlnet.log
+
+# .venv files
+.venv
+
+# Rendering markdown
+README.html
+README_files/
