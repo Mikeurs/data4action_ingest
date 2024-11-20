@@ -40,7 +40,7 @@ lint:
   # Use the official docker image.
   image: docker:cli
   tags: 
-    - shell
+    - k8s
   stage: build
   services:
     - docker:dind
