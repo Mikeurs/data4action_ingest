@@ -7,6 +7,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY config.yaml pyproject.toml secrets ./
 COPY dsdi_databricks_ingest ./dsdi_databricks_ingest/
-COPY queries ./queries/
 
 ENTRYPOINT ["python", "-m", "dsdi_databricks_ingest"]
