@@ -40,7 +40,7 @@ lint:
   # Use the official docker image.
   image: docker:cli
   tags: 
-    - k8s
+    - shell
   stage: build
   services:
     - docker:dind
@@ -77,6 +77,8 @@ build-dev:
 
 sast:
   stage: test
+  tags: 
+  - k8s
   cache: []
   script:
     - /analyzer run
