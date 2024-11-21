@@ -38,7 +38,7 @@ lint:
 # Hidden job that doesn't run--jobs below will extend from this
 .docker-build:
   # Use the official docker image.
-  image: docker:cli
+  image: docker:latest
   tags: 
     - k8s
   stage: build
