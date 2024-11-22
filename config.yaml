@@ -10,50 +10,57 @@ workbench:
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_EXTERNAL_QUERY.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
     - parq: F_EXTERNAL_RECON.parquet
       blob: "F_EXTERNAL_RECON"
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_EXTERNAL_RECON.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
     - parq: F_LLRR_ISSUE.parquet
       blob: "F_LLRR_ISSUE"
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_LLRR_ISSUE.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
     - parq: F_SUBJ_INFO.parquet
       blob: "F_SUBJ_INFO"
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_SUBJ_INFO.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
     - parq: F_SUBJ_INFO_SUPP.parquet
       blob: "F_SUBJ_INFO_SUPP"
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_SUBJ_INFO_SUPP.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
     - parq: INFO_EXTERNAL_SOURCE.parquet
       blob: "INFO_EXTERNAL_SOURCE"
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/INFO_EXTERNAL_SOURCE.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
-      container: "zzzzrtdca/inbound/"
-      az_stroage_acc: "bgnebpodrivew"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
-
+    - parq: F_SAFETY_QUERY_RPT.parquet
+      blob: "F_SAFETY_QUERY_RPT"
+      file_ext: ".parquet"
+      filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/F_SAFETY_QUERY_RPT.parquet"
+      archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
+      active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
@@ -66,7 +73,7 @@ dev:
       file_ext: ".parquet"
       filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/F_EXTERNAL_QUERY.parquet"
       archive_fldr: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/archive/"
-      container: "rtdca/inbound/"
+      container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: true
 test:
@@ -138,4 +145,12 @@ prod:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/inbound/"
       az_stroage_acc: "bgnedsdiprod"
+      active: true
+    - parq: F_SAFETY_QUERY_RPT.parquet
+      blob: "F_SAFETY_QUERY_RPT"
+      file_ext: ".parquet"
+      filepath: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/F_SAFETY_QUERY_RPT.parquet"
+      archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
+      container: "rtdca/rtdca_vol/inbound/"
+      az_stroage_acc: "bgnedsdidev"
       active: true
