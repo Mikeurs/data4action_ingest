@@ -56,7 +56,7 @@ def upload_to_azure(
         else:
             raise FileNotFoundError(f"File not uploaded {parquet_filename}.")
     except Exception as e:
-        logger.error(f"Error uploading file: {e}")
+        logger.info(f"Error uploading file: {e}")
         raise e
 
 

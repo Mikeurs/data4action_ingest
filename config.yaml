@@ -3,6 +3,18 @@ workbench:
   fernet_key: ~/.fernet_key
   email_recipients:
    - shannon.lewis@beigene.com
+  folders:
+    rtdca:
+    - az_stroage_acc: "bgnedsdidev"
+      container: "rtdca/rtdca_vol/inbound"
+      source_dir: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/test/"
+      archive_dir: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
+      recursive: false
+      del_destination: true
+      archive_enabled: true
+      mirror_enabled: false
+      az_sas_name: "rtdca_azure_sas_key"
+      active: true
   files:
     rtdca:
     - parq: F_EXTERNAL_QUERY.parquet
@@ -12,7 +24,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_EXTERNAL_RECON.parquet
       blob: "F_EXTERNAL_RECON"
       file_ext: ".parquet"
@@ -20,7 +32,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_LLRR_ISSUE.parquet
       blob: "F_LLRR_ISSUE"
       file_ext: ".parquet"
@@ -28,7 +40,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SUBJ_INFO.parquet
       blob: "F_SUBJ_INFO"
       file_ext: ".parquet"
@@ -36,7 +48,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SUBJ_INFO_SUPP.parquet
       blob: "F_SUBJ_INFO_SUPP"
       file_ext: ".parquet"
@@ -44,7 +56,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: INFO_EXTERNAL_SOURCE.parquet
       blob: "INFO_EXTERNAL_SOURCE"
       file_ext: ".parquet"
@@ -52,7 +64,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SAFETY_QUERY_RPT.parquet
       blob: "F_SAFETY_QUERY_RPT"
       file_ext: ".parquet"
@@ -60,12 +72,24 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
+  folders:
+    rtdca:
+    - az_stroage_acc: "bgnedsdidev"
+      container: "rtdca/rtdca_vol/inbound"
+      source_dir: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/"
+      archive_dir: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/archive/"
+      recursive: false
+      del_destination: true
+      archive_enabled: true
+      mirror_enabled: false
+      az_sas_name: "rtdca_azure_sas_key"
+      active: true
   files:
     rtdca:
     - parq: F_EXTERNAL_QUERY.parquet
@@ -75,7 +99,7 @@ dev:
       archive_fldr: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
