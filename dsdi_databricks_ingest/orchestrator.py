@@ -31,9 +31,11 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     logger.info(f"Number of File to upload {i}")
                     parq_status = Status(parq["blob"])
                     logger.info(f"File to upload {parq['blob']}")
-                    az_part1 = f"DefaultEndpointsProtocol=https;AccountName={parq['az_stroage_acc']};"
-                    az_part2 = f"AccountKey={secrets['azur_blob_key']};EndpointSuffix=core.windows.net"
-                    az_connection_string = az_part1 + az_part2
+                    az_part1 = "DefaultEndpointsProtocol=https;AccountName="
+                    az_part2 = f"{parq['az_stroage_acc']};"
+                    az_part3 = f"AccountKey={secrets['azur_blob_key']};"
+                    az_part4 = "EndpointSuffix=core.windows.net"
+                    az_connection_string = az_part1 + az_part2 + az_part3 + az_part4
                     logger.info("Connection string established")
                     upload_to_azure(
                         parq["filepath"],
@@ -46,7 +48,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     parq_status["file_count"] = 1
                     parq_status.did_work()
                     parq_status.write()
-
                 except Exception as e:
                     logger.exception(e)
                     logger.warning(f"Upload failed for {parq['blob']}")
@@ -82,7 +83,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     folder_status["folder_count"] = 1
                     folder_status.did_work()
                     folder_status.write()
-
                 except Exception as e:
                     logger.exception(e)
                     logger.warning(f"Upload failed for {folder_source}")
