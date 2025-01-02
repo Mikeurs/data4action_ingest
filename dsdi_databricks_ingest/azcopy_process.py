@@ -4,18 +4,10 @@ upload
 """
 import logging
 import subprocess
-import sys
 import shutil
 from datetime import datetime
 import os
 import re
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],  # Log to console
-)
 
 logger = logging.getLogger("AZURE_SYNC")
 
