@@ -88,7 +88,7 @@ dev:
       del_destination: true
       archive_enabled: true
       mirror_enabled: false
-      az_sas_name: "rtdca_azure_sas_key1"
+      az_sas_name: "rtdca_azure_sas_key"
       active: true
   files:
     rtdca:
@@ -99,7 +99,7 @@ dev:
       archive_fldr: "/mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
