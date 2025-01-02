@@ -57,7 +57,7 @@ def sync_files_to_azure(
 
         # Construct the AzCopy command
         command = [
-            "azcopy_linux_amd64_10.27.1/azcopy",
+            "azcopy_linux_amd64/azcopy",
             "sync",
             local_directory,
             destination_url,
