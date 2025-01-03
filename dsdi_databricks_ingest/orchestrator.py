@@ -130,7 +130,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 blob_status.error(repr(e))
                 blob_status.write()
     else:
-        logger.info(f"No active blobs to upload for {blob_name}")
+        logger.info("No active blobs to upload for Postgres Queries")
     logger.info("Ingestion complete for Postgres Queries")
 
     Status.write_process_status()
