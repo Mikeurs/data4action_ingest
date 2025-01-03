@@ -4,9 +4,9 @@ import logging
 from dsdi_databricks_ingest.status import Status
 from dsdi_databricks_ingest.azure_blob import upload_to_azure
 from dsdi_databricks_ingest.azcopy_process import sync_files_to_azure
+from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
 
 logger = logging.getLogger("orchestrator")
-
 
 def orchestrate(config: dict, secrets: dict) -> None:
     """Orchestrate the ingestion process
@@ -56,6 +56,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         else:
             logger.info(f"No active files to upload for {file_source}")
     logger.info("Ingestion complete for files")
+
     # Uplaod parquet folders
     logger.info("Starting ingestion for folders")
     for folder_source, folder_list in config["folders"].items():
@@ -91,6 +92,46 @@ def orchestrate(config: dict, secrets: dict) -> None:
         else:
             logger.info(f"No active folders to upload for {folder_source}")
     logger.info("Ingestion complete for folders")
+
+    # Query Postgres and write parquet folders to blobs
+    logger.info("Starting ingestion for Postgres Queries")
+    # Filter active blobs
+    active_blobs = [blob for blob in config["pg_db_parq_blob"] if blob["active"]]
+    if active_blobs:
+    # Loop over each active blob
+        for blob_s in active_blobs:
+            try:
+                blob_name = blob_s["blob"]
+                logger.info(f"Blob Name: {blob_name}")
+                blob_status = Status(blob_name)
+                az_part1 = "DefaultEndpointsProtocol=https;AccountName="
+                az_part2 = f"{blob_s['az_stroage_acc']};AccountKey="
+                az_part3 = secrets[blob_s['az_blob_key']]
+                az_part4 = ";EndpointSuffix=core.windows.net"
+                az_connection_string = az_part1 + az_part2 + az_part3 + az_part4
+                logger.info("Connection string established")
+                postgres_to_azure_wrapper(postgres_config = {
+                        "host": blob_s["host"],
+                        "port": blob_s["port"],
+                        "database": blob_s["dbname"],
+                        "user": blob_s["user"],
+                        "password": secrets[blob_s["password"]]},
+                        azure_config = {
+                        "connection_string": az_connection_string,
+                        "container_name": blob_s['container'],
+                        "blob_name": f"{blob_name}.parquet"},
+                        sql_query = blob_s["query"])
+                blob_status["blob_count"] = 1
+                blob_status.did_work()
+                blob_status.write()
+            except Exception as e:
+                logger.exception(e)
+                logger.warning(f"Upload failed for {blob_name}")
+                blob_status.error(repr(e))
+                blob_status.write()
+    else:
+        logger.info(f"No active blobs to upload for {blob_name}")
+    logger.info("Ingestion complete for Postgres Queries")
 
     Status.write_process_status()
     Status.close()
