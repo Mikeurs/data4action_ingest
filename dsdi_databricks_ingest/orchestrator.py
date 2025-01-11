@@ -1,10 +1,14 @@
 """Orchestrate the ingestion process."""
 
 import logging
+import datetime as dt
 from dsdi_databricks_ingest.status import Status
 from dsdi_databricks_ingest.azure_blob import upload_to_azure
 from dsdi_databricks_ingest.azcopy_process import sync_files_to_azure
 from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
+
 
 logger = logging.getLogger("orchestrator")
 
@@ -18,6 +22,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
     # Connect to status database
     Status.connect("dsdi_databricks_ingest", secrets["status_connection_str"])
+    acrhive_prefix = dt.datetime.utcnow().strftime("%Y_%m_%d_%H_%M")
 
     # Uplaod parquet files
     logger.info("Starting ingestion for Parq files")
@@ -133,5 +138,123 @@ def orchestrate(config: dict, secrets: dict) -> None:
         logger.info("No active blobs to upload for Postgres Queries")
     logger.info("Ingestion complete for Postgres Queries")
 
+    for source_name, query_list in config["queries"].items():
+        queries = [x for x in query_list if x["active"]]
+        if len(queries) == 0:
+            continue
+
+        print(queries[0])
+        logger.info(f"Starting ingestion for {source_name} database queries")
+
+        # Connect to source
+        if source_name == "CEDAR":
+            # Ingest each query for this source
+            for i, query in enumerate(queries, 1):
+                #query_status = Status(query["target_table"])
+                logger.info(
+                    f"Beginning ingestion on query {query['file']} "
+                    f"({i} of {len(queries)} for {source_name})"
+                )
+                # pylint: disable=broad-exception-caught
+                # Catch any exception for the given query, log it, and move to the next
+                try:
+                    logger.info(f"source Name: {source_name}")
+                    query_status = Status(source_name)
+                    az_part1 = "DefaultEndpointsProtocol=https;AccountName="
+                    az_part2 = f"{query['az_stroage_acc']};AccountKey="
+                    az_part3 = secrets[query['az_blob_key']]
+                    az_part4 = ";EndpointSuffix=core.windows.net"
+                    az_connection_string = az_part1 + az_part2 + az_part3 + az_part4
+                    with open(query["file"], "r", encoding="utf8") as f:
+                        sql = f.read()
+                        logger.info(f"Querying and fetching all data from {source_name}")
+                        blob_name = query["file"].replace('.sql','').split('/')[1]
+                        oracle_to_azure_wrapper(oracle_config = {
+                                "host": config['oracle']["host"],
+                                "port": config['oracle']["port"],
+                                "service_name": config['oracle']["svc"],
+                                "user": config['oracle']["user"],
+                                "password": secrets[config['oracle']["password"]]},
+                                azure_config = {
+                                "connection_string": az_connection_string,
+                                "container_name": query['container'],
+                                "blob_name": f"{blob_name}.parquet"},
+                                sql_query = sql,
+                                gva =config['oracle']["gva"],
+                                archive_config = {
+                                "archive_container_name": query['archive_container'],
+                                "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
+                        query_status["query_count"] = 1
+                        query_status.did_work()
+                        query_status.write()
+                    
+                except Exception as e:
+                    logger.exception(e)
+                    logger.warning(
+                        f"Ingestion failed for query {query['file']}"
+                        f" from {source_name} database"
+                    )
+                    query_status.error(repr(e))
+                    continue
+
+            # closing source connection
+            #source.close()
+
+        elif source_name == "DMPP":
+            # Ingest each query for this source
+            for i, query in enumerate(queries, 1):
+                query_status = Status(source_name)
+                blob_name = query["file"].replace('.sql','').split('/')[1]
+                logger.info(
+                    f"Beginning ingestion on query {query['file']} "
+                    f"({i} of {len(queries)} for {source_name})"
+                )
+                # pylint: disable=broad-exception-caught
+                # Catch any exception for the given query, log it, and move to the next
+                try:
+                    logger.info(f"source Name: {source_name}")
+                    query_status = Status(source_name)
+                    az_part1 = "DefaultEndpointsProtocol=https;AccountName="
+                    az_part2 = f"{query['az_stroage_acc']};AccountKey="
+                    az_part3 = secrets[query['az_blob_key']]
+                    az_part4 = ";EndpointSuffix=core.windows.net"
+                    az_connection_string = az_part1 + az_part2 + az_part3 + az_part4
+                    with open(query["file"], "r", encoding="utf8") as f:
+                        sql = f.read()
+                        logger.info(f"Querying and fetching all data from {source_name}")
+                        # Load to blob storage as parquet
+                        mssql_to_azure_wrapper(mssql_config = {
+                                "host": config['mssql']["host"],
+                                "port": config['mssql']["port"],
+                                "database": config['mssql']["dbname"],
+                                "user": config['mssql']["user"],
+                                "password": secrets[config['mssql']["password"]]},
+                                azure_config = {
+                                "connection_string": az_connection_string,
+                                "container_name": query['container'],
+                                "blob_name": f"{blob_name}.parquet"},
+                                sql_query = sql,
+                                archive_config = {
+                                "archive_container_name": query['archive_container'],
+                                "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
+                        query_status["query_count"] = 1
+                        query_status.did_work()
+                        query_status.write()                        
+                except Exception as e:
+                    logger.exception(e)
+                    logger.warning(
+                        f"Ingestion failed for query {query['file']}"
+                        f" from {source_name} database"
+                    )
+                    query_status.error(repr(e))
+                    continue
+
+            # closing source connection
+            #source.close()
+
+        else:
+            raise ValueError("Unrecognized source database in config")       
+
+    # closing source connection and update 
     Status.write_process_status()
     Status.close()

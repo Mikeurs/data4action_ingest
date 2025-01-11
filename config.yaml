@@ -2,7 +2,7 @@ workbench:
   log_dir: ~/devlogs/dsdi_databricks_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
-   - shannon.lewis@beigene.com
+   - ravi.ruthala@beigene.com
   folders:
     rtdca:
     - az_stroage_acc: "bgnedsdidev"
@@ -26,7 +26,7 @@ workbench:
       user: "bioflow_dev_owner"
       password: "bioflow_pw"
       query: "select * from bioflow_import.ctms_study"
-      active: true
+      active: false
     - blob: "bioflow_ctms_site"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
@@ -96,6 +96,55 @@ workbench:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: false
+  mssql:
+      host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+      port: 5432
+      dbname: "dmpp"
+      user: "dsdi_prod_user"
+      password: "ispp_pw"
+      active: true
+  oracle:
+      host: "10.67.1.6"
+      port: 1521
+      svc: "ebs_PLSHPRD"
+      user: "DSDI"
+      password: "cedar_pw"
+      gva: "CTMS_CDA"
+      active: true
+  queries:
+    DMPP:
+     - file: queries/data_quality_overview.sql
+       container: "rtdca/rtdca_vol/dsdi_ingestion/"
+       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       az_stroage_acc: "bgnedsdidev"
+       az_blob_key: "rtdca_azure_blob_key"
+       active: true
+     - file: queries/migration.sql
+       container: "rtdca/rtdca_vol/dsdi_ingestion/"
+       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       az_stroage_acc: "bgnedsdidev"
+       az_blob_key: "rtdca_azure_blob_key"
+       active: true
+     - file: queries/milestone.sql
+       container: "rtdca/rtdca_vol/dsdi_ingestion/"
+       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       az_stroage_acc: "bgnedsdidev"
+       az_blob_key: "rtdca_azure_blob_key"
+       active: true
+     - file: queries/project.sql
+       container: "rtdca/rtdca_vol/dsdi_ingestion/"
+       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       az_stroage_acc: "bgnedsdidev"
+       az_blob_key: "rtdca_azure_blob_key"
+       active: true
+    CEDAR:
+     - file: queries/ctms_study_sites.sql
+       container: "rtdca/rtdca_vol/dsdi_ingestion/"
+       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       az_stroage_acc: "bgnedsdidev"
+       az_blob_key: "rtdca_azure_blob_key"
+       active: true
+
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
@@ -123,6 +172,17 @@ dev:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: false
+  queries:
+    DMPP:
+     - file: queries/data_quality_overview.sql
+       active: true
+     - file: queries/migration.sql
+       active: true
+     - file: queries/milestone.sql
+       active: true
+     - file: queries/project.sql
+       active: true
+
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
@@ -138,6 +198,17 @@ test:
       container: "rtdca/inbound/"
       az_stroage_acc: "bgnedsdival"
       active: true
+  queries:
+    DMPP:
+     - file: queries/data_quality_overview.sql
+       active: true
+     - file: queries/migration.sql
+       active: true
+     - file: queries/milestone.sql
+       active: true
+     - file: queries/project.sql
+       active: true
+
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/dsdi_databricks_INGEST
   fernet_key: /.fernet_key
@@ -201,3 +272,13 @@ prod:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: true
+  queries:
+    DMPP:
+     - file: queries/data_quality_overview.sql
+       active: true
+     - file: queries/migration.sql
+       active: true
+     - file: queries/milestone.sql
+       active: true
+     - file: queries/project.sql
+       active: true
