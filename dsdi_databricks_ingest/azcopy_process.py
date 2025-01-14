@@ -87,13 +87,12 @@ def sync_files_to_azure(
         # Check for errors
         if result.returncode != 0:
             logger.info(f"Error syncing files: {result.stderr}")
-            raise FileNotFoundError("File(s) not uploaded.")
-        
+            raise FileNotFoundError("File(s) not uploaded.")        
         # No errors log success message
-        logger.info("Files have been successfully synced to Azure Blob Storage.")
-            
+        logger.info("Files have been successfully synced to Azure Blob Storage.")            
         # Check if any files were actually transferred
         match = re.search(r"Number of Copy Transfers Completed:\s*(\d+)", result.stdout)
+        
         if match and int(match.group(1)) > 0:
             logging.info(
                 "Files were transferred, checking if files need to be archived."

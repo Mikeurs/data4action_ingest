@@ -195,7 +195,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 flag=query['truncate'])
                         query_status["query_count"] = 1
                         query_status.did_work()
-                        query_status.write()                    
+                        query_status.write()
                 except Exception as e:
                     logger.exception(e)
                     logger.warning(
@@ -233,7 +233,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         # Load to blob storage as parquet
                         mssql_to_azure_wrapper(mssql_config = {
                                 "host": config['dmpp']["host"],
-                                "port": config['dmpp']["port"],
                                 "database": config['dmpp']["dbname"],
                                 "user": config['dmpp']["user"],
                                 "password": secrets[config['dmpp']["password"]]},
@@ -270,7 +269,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
         else:
             raise ValueError("Unrecognized source database in config")
-            
-    # closing source connection and update 
+    # closing source connection and update
     Status.write_process_status()
     Status.close()

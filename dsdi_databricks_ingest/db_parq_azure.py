@@ -97,18 +97,18 @@ def copy_blob_to_archive(connection_string, container_name, blob_name,\
         # Connect to Azure Blob Storage
         blob_service_client = BlobServiceClient.from_connection_string(connection_string)
         # Get the source blob client
-        source_blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)        
+        source_blob_client = blob_service_client.get_blob_client(container=container_name,\
+                                                                             blob=blob_name)        
         # Get the destination blob client (archive location)
         archive_blob_client = blob_service_client.get_blob_client(container=archive_container_name,\
                                                                      blob=archive_blob_name)
-
         if source_blob_client.exists():        
             # Copy the blob to the archive location
             copy_source = source_blob_client.url
             archive_blob_client.start_copy_from_url(copy_source)
             logger.info(f"Blob successfully copied to archive location: {archive_blob_name}")
         else:
-            logger.info("Blob does not exist to copy")            
+            logger.info("Blob does not exist to copy")
 
     except Exception as e:
         logger.warning(f"Error copying blob to archive: {e}")
@@ -192,8 +192,7 @@ def fetch_data_from_oracle(host, port, service_name, user, password, query, gva)
         df = pd.DataFrame(result.fetchall(), columns=[col[0] for col in cursor.description])
         if df.shape[0] == 0:
             raise RuntimeError(
-            f"No data returned from oracle database" )
-      
+            "No data returned from oracle database")      
         return df
     except Exception as e:
         logger.warning(f"Error fetching data from Oracle: {e}")
@@ -232,8 +231,7 @@ def fetch_data_from_mssql(host, database, user, password, query):
         
         if df.shape[0] == 0:
             raise RuntimeError(
-            f"No data returned from sql database" )
-      
+            "No data returned from sql database" )      
         return df
     except Exception as e:
         logger.warning(f"Error fetching data from MSSQL: {e}")
@@ -311,7 +309,6 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         # Fetch data from Oracle
         df = fetch_data_from_mssql(
             host=mssql_config["host"],
-            port=mssql_config["port"],
             database=mssql_config["database"],
             user=mssql_config["user"],
             password=mssql_config["password"],
@@ -360,29 +357,28 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
         cursor.execute(temp_view_statement)
 
         if not flag:
-                # Merge the view data into the table
-                merge_statement =  f"""
-                    MERGE INTO {target_table} AS target
-                    USING temp_table AS source 
-                    ON target.{merge_key} = source.{merge_key}
-                    WHEN MATCHED THEN 
-                        UPDATE SET *
-                    WHEN NOT MATCHED THEN
-                        INSERT *
-                    """
-                # Merge DataFrame data into target table
-                cursor.execute(merge_statement)
-        else:
-                
-                # Overwrite the Delta table with the DataFrame
-                truncate_statement = f"TRUNCATE TABLE {target_table}"
-                insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
-                # Merge DataFrame data into target table                
-                cursor.execute(truncate_statement)
-                cursor.execute(insert_statement)
+            # Merge the view data into the table
+            merge_statement =  f"""
+                MERGE INTO {target_table} AS target
+                USING temp_table AS source 
+                ON target.{merge_key} = source.{merge_key}
+                WHEN MATCHED THEN 
+                    UPDATE SET *
+                WHEN NOT MATCHED THEN
+                    INSERT *
+                """
+            # Merge DataFrame data into target table
+            cursor.execute(merge_statement)
+        else:                
+            # Overwrite the Delta table with the DataFrame
+            truncate_statement = f"TRUNCATE TABLE {target_table}"
+            insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
+            # Merge DataFrame data into target table                
+            cursor.execute(truncate_statement)
+            cursor.execute(insert_statement)
 
         if connection:
             connection.close()
     except Exception as e:
         logger.warning(f"An error occurred: {e}")
-        raise 
+        raise
