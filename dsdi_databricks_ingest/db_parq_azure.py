@@ -98,11 +98,11 @@ def copy_blob_to_archive(connection_string, container_name, blob_name,\
         blob_service_client = BlobServiceClient.from_connection_string(connection_string)
         # Get the source blob client
         source_blob_client = blob_service_client.get_blob_client(container=container_name,\
-                                                                             blob=blob_name)        
+                                                                blob=blob_name)
         # Get the destination blob client (archive location)
         archive_blob_client = blob_service_client.get_blob_client(container=archive_container_name,\
                                                                      blob=archive_blob_name)
-        if source_blob_client.exists():        
+        if source_blob_client.exists():
             # Copy the blob to the archive location
             copy_source = source_blob_client.url
             archive_blob_client.start_copy_from_url(copy_source)
@@ -198,7 +198,7 @@ def fetch_data_from_oracle(host, port, service_name, user, password, query, gva)
         logger.warning(f"Error fetching data from Oracle: {e}")
         raise
     finally:
-       conn.close()
+        conn.close()
 
 def fetch_data_from_mssql(host, database, user, password, query):
     """
@@ -227,8 +227,7 @@ def fetch_data_from_mssql(host, database, user, password, query):
         df = pd.DataFrame.from_records(
             rows,
             columns=[col[0] for col in rows[0].cursor_description],
-            coerce_float=True )
-        
+            coerce_float=True)
         if df.shape[0] == 0:
             raise RuntimeError(
             "No data returned from sql database" )      
@@ -357,7 +356,7 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
         cursor.execute(temp_view_statement)
 
         if not flag:
-            # Merge the view data into the table
+            #Merge the view data into the table
             merge_statement =  f"""
                 MERGE INTO {target_table} AS target
                 USING temp_table AS source 
@@ -370,10 +369,10 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
             # Merge DataFrame data into target table
             cursor.execute(merge_statement)
         else:                
-            # Overwrite the Delta table with the DataFrame
+            #Overwrite the Delta table with the DataFrame
             truncate_statement = f"TRUNCATE TABLE {target_table}"
             insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
-            # Merge DataFrame data into target table                
+            #Merge DataFrame data into target table
             cursor.execute(truncate_statement)
             cursor.execute(insert_statement)
 
