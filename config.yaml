@@ -96,14 +96,14 @@ workbench:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: false
-  mssql:
+  dmpp:
       host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
       port: 5432
       dbname: "dmpp"
       user: "dsdi_prod_user"
       password: "ispp_pw"
       active: true
-  oracle:
+  ctms:
       host: "10.67.1.6"
       port: 1521
       svc: "ebs_PLSHPRD"
@@ -111,38 +111,62 @@ workbench:
       password: "cedar_pw"
       gva: "CTMS_CDA"
       active: true
+  dsdi_catalog:
+      host: "adb-1291639392303336.16.azuredatabricks.net"
+      path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
+      token: "dsdicatalog_pw"
   queries:
     DMPP:
      - file: queries/data_quality_overview.sql
-       container: "rtdca/rtdca_vol/dsdi_ingestion/"
-       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       container: "dsdi-volumes/dsdi_ingestion/dmpp/"
+       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
        az_stroage_acc: "bgnedsdidev"
        az_blob_key: "rtdca_azure_blob_key"
+       target_table: "dsdicatalog.dsdi_dmpp.data_quality_overview" 
+       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/data_quality_overview.parquet"
+       merge_key: None 
+       truncate: true
        active: true
      - file: queries/migration.sql
-       container: "rtdca/rtdca_vol/dsdi_ingestion/"
-       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       container: "dsdi-volumes/dsdi_ingestion/dmpp"
+       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
        az_stroage_acc: "bgnedsdidev"
        az_blob_key: "rtdca_azure_blob_key"
+       target_table: "dsdicatalog.dsdi_dmpp.migration" 
+       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/migration.parquet"
+       merge_key: None 
+       truncate: true
        active: true
      - file: queries/milestone.sql
-       container: "rtdca/rtdca_vol/dsdi_ingestion/"
-       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       container: "dsdi-volumes/dsdi_ingestion/dmpp"
+       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
        az_stroage_acc: "bgnedsdidev"
        az_blob_key: "rtdca_azure_blob_key"
+       target_table: "dsdicatalog.dsdi_dmpp.milestone" 
+       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/milestone.parquet"
+       merge_key: None 
+       truncate: true
        active: true
      - file: queries/project.sql
-       container: "rtdca/rtdca_vol/dsdi_ingestion/"
-       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       container: "dsdi-volumes/dsdi_ingestion/dmpp"
+       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
        az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
+       az_blob_key: "rtdca_azure_blob_key" 
+       target_table: "dsdicatalog.dsdi_dmpp.project"      
+       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/project.parquet"
+       merge_key: None 
+       truncate: true
        active: true
     CEDAR:
      - file: queries/ctms_study_sites.sql
-       container: "rtdca/rtdca_vol/dsdi_ingestion/"
-       archive_container: "rtdca/rtdca_vol/dsdi_ingestion/archive"
+       container: "dsdi-volumes/dsdi_ingestion/ctms"
+       archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
        az_stroage_acc: "bgnedsdidev"
        az_blob_key: "rtdca_azure_blob_key"
+       target_table: "dsdicatalog.dsdi_ctms.ctms_study_sites"
+       table_path: "/Volumes/dsdicatalog/dsdi_ctms/ctms_external/ctms_study_sites.parquet"
+       merge_key: "SITE_ROW_ID"       
+       truncate: false
        active: true
 
 dev:

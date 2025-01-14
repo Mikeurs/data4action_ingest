@@ -8,6 +8,7 @@ from dsdi_databricks_ingest.azcopy_process import sync_files_to_azure
 from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import merge_to_table
 
 
 logger = logging.getLogger("orchestrator")
@@ -170,20 +171,28 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         logger.info(f"Querying and fetching all data from {source_name}")
                         blob_name = query["file"].replace('.sql','').split('/')[1]
                         oracle_to_azure_wrapper(oracle_config = {
-                                "host": config['oracle']["host"],
-                                "port": config['oracle']["port"],
-                                "service_name": config['oracle']["svc"],
-                                "user": config['oracle']["user"],
-                                "password": secrets[config['oracle']["password"]]},
+                                "host": config['ctms']["host"],
+                                "port": config['ctms']["port"],
+                                "service_name": config['ctms']["svc"],
+                                "user": config['ctms']["user"],
+                                "password": secrets[config['ctms']["password"]]},
                                 azure_config = {
                                 "connection_string": az_connection_string,
                                 "container_name": query['container'],
                                 "blob_name": f"{blob_name}.parquet"},
                                 sql_query = sql,
-                                gva =config['oracle']["gva"],
+                                gva =config['ctms']["gva"],
                                 archive_config = {
                                 "archive_container_name": query['archive_container'],
                                 "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
+                        merge_to_table(databricks_config={
+                                "server_hostname" : config['dsdi_catalog']["host"],
+                                "http_path": config['dsdi_catalog']["path"],
+                                "access_token": secrets[config['dsdi_catalog']["token"]]},
+                                target_table=query['target_table'],
+                                source_table_path=query['table_path'],
+                                merge_key=query['merge_key'],
+                                flag=query['truncate'])
                         query_status["query_count"] = 1
                         query_status.did_work()
                         query_status.write()
@@ -224,11 +233,11 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         logger.info(f"Querying and fetching all data from {source_name}")
                         # Load to blob storage as parquet
                         mssql_to_azure_wrapper(mssql_config = {
-                                "host": config['mssql']["host"],
-                                "port": config['mssql']["port"],
-                                "database": config['mssql']["dbname"],
-                                "user": config['mssql']["user"],
-                                "password": secrets[config['mssql']["password"]]},
+                                "host": config['dmpp']["host"],
+                                "port": config['dmpp']["port"],
+                                "database": config['dmpp']["dbname"],
+                                "user": config['dmpp']["user"],
+                                "password": secrets[config['dmpp']["password"]]},
                                 azure_config = {
                                 "connection_string": az_connection_string,
                                 "container_name": query['container'],
@@ -237,6 +246,14 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 archive_config = {
                                 "archive_container_name": query['archive_container'],
                                 "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
+                        merge_to_table(databricks_config={
+                                "server_hostname" : config['dsdi_catalog']["host"],
+                                "http_path": config['dsdi_catalog']["path"],
+                                "access_token": secrets[config['dsdi_catalog']["token"]]},
+                                target_table=query['target_table'],
+                                source_table_path=query['table_path'],
+                                merge_key= query['merge_key'],
+                                flag=query['truncate'])
                         query_status["query_count"] = 1
                         query_status.did_work()
                         query_status.write()                        

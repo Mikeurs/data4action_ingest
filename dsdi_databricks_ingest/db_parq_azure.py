@@ -1,5 +1,5 @@
 """
-This module is used to copy postgres sql pandas df
+This module is used to copy postgres oracle  mssql data to pandas df
 to parquet and upload to Azure Blob Storage
 
 """
@@ -10,6 +10,8 @@ import psycopg
 import pyodbc
 import oracledb
 from azure.storage.blob import BlobServiceClient
+from databricks import sql
+
 
 logger = logging.getLogger("AZURE_BLOB")
 
@@ -99,11 +101,17 @@ def copy_blob_to_archive(connection_string, container_name, blob_name, archive_c
         
         # Get the destination blob client (archive location)
         archive_blob_client = blob_service_client.get_blob_client(container=archive_container_name, blob=archive_blob_name)
+
+        if source_blob_client.exists():
         
-        # Copy the blob to the archive location
-        copy_source = source_blob_client.url
-        archive_blob_client.start_copy_from_url(copy_source)
-        logger.info(f"Blob successfully copied to archive location: {archive_blob_name}")
+            # Copy the blob to the archive location
+            copy_source = source_blob_client.url
+            archive_blob_client.start_copy_from_url(copy_source)
+            logger.info(f"Blob successfully copied to archive location: {archive_blob_name}")
+        else:
+            logger.info(f"Blob does not exist to copy")
+            pass
+
     except Exception as e:
         logger.warning(f"Error copying blob to archive: {e}")
         raise
@@ -293,7 +301,7 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         sql_query (str): SQL query to execute on PostgreSQL.
     """
     try:
-        # If archive_config is provided, copy the blob to the archive location
+        ##If archive_config is provided, copy the blob to the archive location
         if archive_config:
             copy_blob_to_archive(
                 connection_string=azure_config["connection_string"],
@@ -326,34 +334,66 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         logger.warning(f"An error occurred: {e}")
         raise
 
-def initialize_oracle_gva(host, port, service_name, user, password, gva):
+def merge_to_table(databricks_config, target_table, source_table_path, merge_key, flag):
     """
-    Initialize Oracle GVA in the database.
-    
-    Parameters:
-        host (str): Oracle host.
-        port (str): Oracle port.
-        database (str): Oracle database name.
-        user (str): Oracle username.
-        password (str): Oracle password.
-        query (str): SQL query to execute.
+        function to truncate and load or merge the dataframe based on the parameters.
+        
+        Parameters:
+            databricks_config (dict): Dictionary containing databricks connection details.
+            dataframe: pnadas dataframe.
+            target_table: name of the target table
+            flag: true of false for truncate
+            target_table_path: Unity catalog path for the target delta table.
     """
     try:
-        # Connect to Oracle
-        conn = oracledb.connect(
-            host=host,
-            port=port,
-            service_name=service_name,
-            user=user,
-            password=password,
-        )
-        cursor = conn.cursor()
-        # Execute query and load data into a DataFrame
-        gva_statement = f"BEGIN APPS.INIT_GVA('{gva}'  ,'', 'NA/Dummy'); END;"
-        cursor.excute(gva_statement)
-        #return cursor.description
+        connection = sql.connect(
+                        server_hostname = databricks_config["server_hostname"],
+                        http_path = databricks_config["http_path"],
+                        access_token = databricks_config["access_token"]
+                        )
 
+        cursor = connection.cursor()
+
+        ## temp view
+        temp_view_statement = f"""
+            CREATE OR REPLACE TEMPORARY VIEW temp_table 
+            AS
+            SELECT *
+            FROM parquet.`{source_table_path}`
+        """
+
+        cursor.execute(temp_view_statement)
+
+        if not flag:
+
+                # Merge the view data into the table
+                merge_statement =  f"""
+                    MERGE INTO {target_table} AS target
+                    USING temp_table AS source 
+                    ON target.{merge_key} = source.{merge_key}
+                    WHEN MATCHED THEN 
+                        UPDATE SET *
+                    WHEN NOT MATCHED THEN
+                        INSERT *
+                    """
+                # Merge DataFrame data into target table
+                cursor.execute(merge_statement)
+
+        else:
+                
+                # Overwrite the Delta table with the DataFrame
+
+                truncate_statement = f"TRUNCATE TABLE {target_table}"
+                insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
+
+                # Merge DataFrame data into target table                
+                cursor.execute(truncate_statement)
+                cursor.execute(insert_statement)
+
+        if connection:
+            connection.close()
     except Exception as e:
-        logger.warning(f"Error fetching data from Oracle: {e}")
-        raise
+        logger.warning(f"An error occurred: {e}")
+        raise 
+
 
