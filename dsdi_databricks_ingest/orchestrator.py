@@ -195,8 +195,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 flag=query['truncate'])
                         query_status["query_count"] = 1
                         query_status.did_work()
-                        query_status.write()
-                    
+                        query_status.write()                    
                 except Exception as e:
                     logger.exception(e)
                     logger.warning(
@@ -270,8 +269,8 @@ def orchestrate(config: dict, secrets: dict) -> None:
             #source.close()
 
         else:
-            raise ValueError("Unrecognized source database in config")       
-
+            raise ValueError("Unrecognized source database in config")
+            
     # closing source connection and update 
     Status.write_process_status()
     Status.close()

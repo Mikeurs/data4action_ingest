@@ -81,7 +81,8 @@ def write_parquet_to_azure(df, connection_string, container_name, blob_name):
         if os.path.exists(local_parquet_file):
             os.remove(local_parquet_file)
 
-def copy_blob_to_archive(connection_string, container_name, blob_name, archive_container_name, archive_blob_name):
+def copy_blob_to_archive(connection_string, container_name, blob_name,\
+                                 archive_container_name, archive_blob_name):
     """
     Copy a blob from its current location to an archive location in Azure Blob Storage.
     
@@ -95,22 +96,19 @@ def copy_blob_to_archive(connection_string, container_name, blob_name, archive_c
     try:
         # Connect to Azure Blob Storage
         blob_service_client = BlobServiceClient.from_connection_string(connection_string)
-        
         # Get the source blob client
-        source_blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
-        
+        source_blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)        
         # Get the destination blob client (archive location)
-        archive_blob_client = blob_service_client.get_blob_client(container=archive_container_name, blob=archive_blob_name)
+        archive_blob_client = blob_service_client.get_blob_client(container=archive_container_name,\
+                                                                     blob=archive_blob_name)
 
-        if source_blob_client.exists():
-        
+        if source_blob_client.exists():        
             # Copy the blob to the archive location
             copy_source = source_blob_client.url
             archive_blob_client.start_copy_from_url(copy_source)
             logger.info(f"Blob successfully copied to archive location: {archive_blob_name}")
         else:
-            logger.info(f"Blob does not exist to copy")
-            pass
+            logger.info("Blob does not exist to copy")            
 
     except Exception as e:
         logger.warning(f"Error copying blob to archive: {e}")
@@ -194,17 +192,16 @@ def fetch_data_from_oracle(host, port, service_name, user, password, query, gva)
         df = pd.DataFrame(result.fetchall(), columns=[col[0] for col in cursor.description])
         if df.shape[0] == 0:
             raise RuntimeError(
-            f"No data returned from {source_name} database" )
+            f"No data returned from oracle database" )
       
         return df
-
     except Exception as e:
         logger.warning(f"Error fetching data from Oracle: {e}")
         raise
     finally:
        conn.close()
 
-def fetch_data_from_mssql(host, port, database, user, password, query,parameters=None):
+def fetch_data_from_mssql(host, database, user, password, query):
     """
     Fetch data from MSSQL and return as a Pandas DataFrame.
     
@@ -221,7 +218,8 @@ def fetch_data_from_mssql(host, port, database, user, password, query,parameters
     """
     try:
         # Connect to MSSQL
-        connection_string = f'DRIVER={{ODBC Driver 17 for SQL Server}};SERVER={host};DATABASE={database};UID={user};PWD={password}'
+        connection_string = f'DRIVER={{ODBC Driver 17 for SQL Server}};\
+                                      SERVER={host};DATABASE={database};UID={user};PWD={password}'
         conn = pyodbc.connect(connection_string, autocommit=True)
         cursor = conn.cursor()
         # Execute query and load data into a DataFrame
@@ -230,15 +228,13 @@ def fetch_data_from_mssql(host, port, database, user, password, query,parameters
         df = pd.DataFrame.from_records(
             rows,
             columns=[col[0] for col in rows[0].cursor_description],
-            coerce_float=True,
-        )
+            coerce_float=True )
         
         if df.shape[0] == 0:
             raise RuntimeError(
-            f"No data returned from {source_name} database" )
+            f"No data returned from sql database" )
       
         return df
-
     except Exception as e:
         logger.warning(f"Error fetching data from MSSQL: {e}")
         raise
@@ -353,7 +349,6 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
                         )
 
         cursor = connection.cursor()
-
         ## temp view
         temp_view_statement = f"""
             CREATE OR REPLACE TEMPORARY VIEW temp_table 
@@ -365,7 +360,6 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
         cursor.execute(temp_view_statement)
 
         if not flag:
-
                 # Merge the view data into the table
                 merge_statement =  f"""
                     MERGE INTO {target_table} AS target
@@ -378,14 +372,11 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
                     """
                 # Merge DataFrame data into target table
                 cursor.execute(merge_statement)
-
         else:
                 
                 # Overwrite the Delta table with the DataFrame
-
                 truncate_statement = f"TRUNCATE TABLE {target_table}"
                 insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
-
                 # Merge DataFrame data into target table                
                 cursor.execute(truncate_statement)
                 cursor.execute(insert_statement)
@@ -395,5 +386,3 @@ def merge_to_table(databricks_config, target_table, source_table_path, merge_key
     except Exception as e:
         logger.warning(f"An error occurred: {e}")
         raise 
-
-
