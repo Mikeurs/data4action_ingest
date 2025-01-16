@@ -326,58 +326,53 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         logger.warning(f"An error occurred: {e}")
         raise
 
-def merge_to_table(databricks_config, target_table, source_table_path, merge_key, flag):
-    """
-        function to truncate and load or merge the dataframe based on the parameters.
-        
-        Parameters:
-            databricks_config (dict): Dictionary containing databricks connection details.
-            dataframe: pnadas dataframe.
-            target_table: name of the target table
-            flag: true of false for truncate
-            target_table_path: Unity catalog path for the target delta table.
-    """
-    try:
-        connection = sql.connect(
-                        server_hostname = databricks_config["server_hostname"],
-                        http_path = databricks_config["http_path"],
-                        access_token = databricks_config["access_token"]
-                        )
-
+def merge_data_with_hash_sql(temp_view_name, target_table, parquet_path, server_hostname,\
+                                         http_path, access_token, exclude_columns=None):
+    #Create temp view with a hash column
+    try:    
+        connection = sql.connect(server_hostname=server_hostname,
+                                http_path=http_path,
+                                access_token=access_token)
         cursor = connection.cursor()
-        ## temp view
-        temp_view_statement = f"""
-            CREATE OR REPLACE TEMPORARY VIEW temp_table 
+        # Ensure exclude_columns is a list
+        if exclude_columns is None:
+            exclude_columns = []
+
+        #Load Parquet into Databricks
+        load_sql = f"""
+            CREATE OR REPLACE TEMPORARY VIEW {temp_view_name}
             AS
-            SELECT *
-            FROM parquet.`{source_table_path}`
+            SELECT * FROM parquet.`{parquet_path}`
         """
-
-        cursor.execute(temp_view_statement)
-
-        if not flag:
-            #Merge the view data into the table
-            merge_statement =  f"""
-                MERGE INTO {target_table} AS target
-                USING temp_table AS source 
-                ON target.{merge_key} = source.{merge_key}
-                WHEN MATCHED THEN 
-                    UPDATE SET *
-                WHEN NOT MATCHED THEN
-                    INSERT *
-                """
-            # Merge DataFrame data into target table
-            cursor.execute(merge_statement)
-        else:                
-            #Overwrite the Delta table with the DataFrame
-            truncate_statement = f"TRUNCATE TABLE {target_table}"
-            insert_statement = f"INSERT INTO {target_table} SELECT * FROM temp_table"
-            #Merge DataFrame data into target table
-            cursor.execute(truncate_statement)
-            cursor.execute(insert_statement)
-
+        cursor.execute(load_sql)
+        # Generate hash column excluding specified columns
+        all_columns_sql = f"DESCRIBE {temp_view_name}"
+        columns_info = cursor.execute(all_columns_sql)
+        columns = [column[0] for column in columns_info.fetchall()]
+        included_columns = [col for col in columns if col not in exclude_columns]
+        hash_expr = "SHA2(CONCAT_WS(',', " + ", ".join([f"COALESCE(CAST({col} AS STRING), '')" for col in included_columns]) + "), 256)"
+        #Create temporary view with the hash column
+        hash_sql = f"""
+            CREATE OR REPLACE TEMPORARY VIEW {temp_view_name}_with_hash AS 
+            SELECT *, 
+                {hash_expr} AS hash_key 
+            FROM {temp_view_name}
+        """
+        cursor.execute(hash_sql)
+        #Merge the temp view data into table
+        merge_sql = f"""
+            MERGE INTO {target_table} AS target
+            USING {temp_view_name}_with_hash AS source
+            ON target.hash_key = source.hash_key
+            WHEN NOT MATCHED THEN
+                INSERT *
+            WHEN NOT MATCHED BY SOURCE THEN
+                DELETE
+        """
+        cursor.execute(merge_sql)
+        #Close the connection
         if connection:
             connection.close()
     except Exception as e:
-        logger.warning(f"An error occurred: {e}")
+        logger.warning(f"An error occurred in merge_data_with_hash_sql function: {e}")
         raise
