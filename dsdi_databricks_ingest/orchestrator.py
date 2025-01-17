@@ -9,9 +9,6 @@ from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import merge_data_with_hash_sql
-# from dsdi_databricks_ingest.db_parq_azure import create_temp_view_with_hash_sql
-# from dsdi_databricks_ingest.db_parq_azure import merge_into_target_table_sql
-
 
 logger = logging.getLogger("orchestrator")
 
@@ -189,6 +186,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
                         merge_data_with_hash_sql(temp_view_name=query["temp_view"],
                                 target_table=query["target_table"],
+                                merge_key=query["merge_key"],
                                 parquet_path=query['table_path'],
                                 server_hostname=config['dsdi_catalog']["host"],
                                 http_path=config['dsdi_catalog']["path"],
@@ -247,6 +245,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 "archive_blob_name": f"{acrhive_prefix}_{blob_name}.parquet"})
                         merge_data_with_hash_sql(temp_view_name=query["temp_view"],
                                 target_table=query["target_table"],
+                                merge_key=query["merge_key"],
                                 parquet_path=query['table_path'],
                                 server_hostname=config['dsdi_catalog']["host"],
                                 http_path=config['dsdi_catalog']["path"],
@@ -263,9 +262,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     )
                     query_status.error(repr(e))
                     continue
-
-            # closing source connection
-            #source.close()
 
         else:
             raise ValueError("Unrecognized source database in config")

@@ -326,7 +326,7 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         logger.warning(f"An error occurred: {e}")
         raise
 
-def merge_data_with_hash_sql(temp_view_name, target_table, parquet_path, server_hostname,\
+def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_path, server_hostname,\
                                          http_path, access_token, exclude_columns=None):
     #Create temp view with a hash column
     try:    
@@ -363,7 +363,9 @@ def merge_data_with_hash_sql(temp_view_name, target_table, parquet_path, server_
         merge_sql = f"""
             MERGE INTO {target_table} AS target
             USING {temp_view_name}_with_hash AS source
-            ON target.hash_key = source.hash_key
+            ON target.{merge_key} = source.{merge_key}
+            WHEN MATCHED AND target.hash_key <> source.hash_key THEN
+                UPDATE SET *
             WHEN NOT MATCHED THEN
                 INSERT *
             WHEN NOT MATCHED BY SOURCE THEN
