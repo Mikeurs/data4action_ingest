@@ -175,6 +175,14 @@ def fetch_data_from_oracle(host, port, service_name, user, password, query, gva)
     try:
         # Initialize oracle driver
         oracledb.init_oracle_client(driver_name="Oracle")
+        # Set tuning parameters
+        oracledb.defaults.prefetchrows = int(
+            os.getenv("oracledb.defaults.prefetchrows", default="100")
+        )
+        oracledb.defaults.arraysize = int(
+            os.getenv("oracledb.defaults.arraysize", default="10000")
+        )
+
         # Connect to Oracle
         conn = oracledb.connect(
             host=host,

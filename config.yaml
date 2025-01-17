@@ -171,7 +171,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "compound_row_id"       
        temp_view: "ctms_compound_temp"
-       active: false
+       active: true
      - file: queries/ctms_milestones.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -182,7 +182,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "milestone_row_id"       
        temp_view: "ctms_milestones_temp"
-       active: false
+       active: true
      - file: queries/ctms_regions.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -193,7 +193,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_region_row_id"       
        temp_view: "ctms_regions_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_sites.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -204,7 +204,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "site_row_id"       
        temp_view: "ctms_study_sites_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_subject_status.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -215,7 +215,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "subj_row_id"       
        temp_view: "ctms_ctms_study_subject_status_temp"
-       active: false
+       active: true
      - file: queries/ctms_study.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -226,7 +226,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_study_row_id"       
        temp_view: "ctms_study_temp"
-       active: false
+       active: true
      - file: queries/ctms_team_members.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -237,7 +237,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "pos_row_id"       
        temp_view: "ctms_team_members_temp"
-       active: false
+       active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
