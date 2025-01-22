@@ -96,12 +96,6 @@ workbench:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: false
-  dmpp:
-      host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "dmpp"
-      user: "dsdi_prod_user"
-      password: "ispp_pw"
-      active: true
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -115,52 +109,7 @@ workbench:
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
       token: "dsdicatalog_pw"
   queries:
-    DMPP:
-     - file: queries/data_quality_overview.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp/"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.data_quality_overview" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/data_quality_overview.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "data_quality_overview_temp"
-       active: true
-     - file: queries/migration.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.migration" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/migration.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "migration_temp"
-       active: true
-     - file: queries/milestone.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.milestone" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/milestone.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "milestone_temp" 
-       active: true
-     - file: queries/project.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key" 
-       target_table: "dsdicatalog.dsdi_dmpp.project"      
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/project.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "project_temp" 
-       active: true
-    CEDAR:
+    ctms:
      - file: queries/ctms_compound.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -180,7 +129,7 @@ workbench:
        target_table: "dsdicatalog.dsdi_ctms.ctms_milestones"
        table_path: "/Volumes/dsdicatalog/dsdi_ctms/ctms_external/ctms_milestones.parquet"
        exclude_columns: "[ETL_BY,ETL_AT]"
-       merge_key: "milestone_row_id"       
+       merge_key: null      
        temp_view: "ctms_milestones_temp"
        active: true
      - file: queries/ctms_regions.sql
@@ -265,12 +214,6 @@ dev:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: false
-  dmpp:
-      host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "dmpp"
-      user: "dsdi_prod_user"
-      password: "ispp_pw"
-      active: true
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -284,52 +227,7 @@ dev:
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
       token: "dsdicatalog_pw"
   queries:
-    DMPP:
-     - file: queries/data_quality_overview.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp/"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.data_quality_overview" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/data_quality_overview.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "data_quality_overview_temp"
-       active: true
-     - file: queries/migration.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.migration" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/migration.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "migration_temp"
-       active: true
-     - file: queries/milestone.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.milestone" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/milestone.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "milestone_temp" 
-       active: true
-     - file: queries/project.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key" 
-       target_table: "dsdicatalog.dsdi_dmpp.project"      
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/project.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "project_temp" 
-       active: true
-    CEDAR:
+    ctms:
      - file: queries/ctms_compound.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -340,7 +238,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "compound_row_id"       
        temp_view: "ctms_compound_temp"
-       active: false
+       active: true
      - file: queries/ctms_milestones.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -351,7 +249,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "milestone_row_id"       
        temp_view: "ctms_milestones_temp"
-       active: false
+       active: true
      - file: queries/ctms_regions.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -362,7 +260,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_region_row_id"       
        temp_view: "ctms_regions_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_sites.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -373,7 +271,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "site_row_id"       
        temp_view: "ctms_study_sites_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_subject_status.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -384,7 +282,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "subj_row_id"       
        temp_view: "ctms_ctms_study_subject_status_temp"
-       active: false
+       active: true
      - file: queries/ctms_study.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -395,7 +293,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_study_row_id"       
        temp_view: "ctms_study_temp"
-       active: false
+       active: true
      - file: queries/ctms_team_members.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -423,12 +321,6 @@ test:
       container: "rtdca/inbound/"
       az_stroage_acc: "bgnedsdival"
       active: true
-  dmpp:
-      host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "dmpp"
-      user: "dsdi_prod_user"
-      password: "ispp_pw"
-      active: true
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -442,52 +334,7 @@ test:
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
       token: "dsdicatalog_pw"
   queries:
-    DMPP:
-     - file: queries/data_quality_overview.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp/"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.data_quality_overview" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/data_quality_overview.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "data_quality_overview_temp"
-       active: true
-     - file: queries/migration.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.migration" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/migration.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "migration_temp"
-       active: true
-     - file: queries/milestone.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.milestone" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/milestone.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "milestone_temp" 
-       active: true
-     - file: queries/project.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key" 
-       target_table: "dsdicatalog.dsdi_dmpp.project"      
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/project.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "project_temp" 
-       active: true
-    CEDAR:
+    ctms:
      - file: queries/ctms_compound.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -498,7 +345,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "compound_row_id"       
        temp_view: "ctms_compound_temp"
-       active: false
+       active: true
      - file: queries/ctms_milestones.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -509,7 +356,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "milestone_row_id"       
        temp_view: "ctms_milestones_temp"
-       active: false
+       active: true
      - file: queries/ctms_regions.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -520,7 +367,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_region_row_id"       
        temp_view: "ctms_regions_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_sites.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -531,7 +378,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "site_row_id"       
        temp_view: "ctms_study_sites_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_subject_status.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -542,7 +389,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "subj_row_id"       
        temp_view: "ctms_ctms_study_subject_status_temp"
-       active: false
+       active: true
      - file: queries/ctms_study.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -553,7 +400,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_study_row_id"       
        temp_view: "ctms_study_temp"
-       active: false
+       active: true
      - file: queries/ctms_team_members.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -564,7 +411,7 @@ test:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "pos_row_id"       
        temp_view: "ctms_team_members_temp"
-       active: false
+       active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/dsdi_databricks_INGEST
   fernet_key: /.fernet_key
@@ -628,12 +475,6 @@ prod:
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
       active: true
-  dmpp:
-      host: "bg-global-ispp-db.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "dmpp"
-      user: "dsdi_prod_user"
-      password: "ispp_pw"
-      active: true
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -647,52 +488,7 @@ prod:
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
       token: "dsdicatalog_pw"
   queries:
-    DMPP:
-     - file: queries/data_quality_overview.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp/"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.data_quality_overview" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/data_quality_overview.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "data_quality_overview_temp"
-       active: true
-     - file: queries/migration.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.migration" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/migration.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "migration_temp"
-       active: true
-     - file: queries/milestone.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key"
-       target_table: "dsdicatalog.dsdi_dmpp.milestone" 
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/milestone.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "milestone_temp" 
-       active: true
-     - file: queries/project.sql
-       container: "dsdi-volumes/dsdi_ingestion/dmpp"
-       archive_container: "dsdi-volumes/dsdi_ingestion/dmpp/archive"
-       az_stroage_acc: "bgnedsdidev"
-       az_blob_key: "rtdca_azure_blob_key" 
-       target_table: "dsdicatalog.dsdi_dmpp.project"      
-       table_path: "/Volumes/dsdicatalog/dsdi_dmpp/dmpp_external/project.parquet"
-       exclude_columns: None
-       merge_key: "id"
-       temp_view: "project_temp" 
-       active: true
-    CEDAR:
+    ctms:
      - file: queries/ctms_compound.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -703,7 +499,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "compound_row_id"       
        temp_view: "ctms_compound_temp"
-       active: false
+       active: true
      - file: queries/ctms_milestones.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -714,7 +510,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "milestone_row_id"       
        temp_view: "ctms_milestones_temp"
-       active: false
+       active: true
      - file: queries/ctms_regions.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -725,7 +521,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_region_row_id"       
        temp_view: "ctms_regions_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_sites.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -736,7 +532,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "site_row_id"       
        temp_view: "ctms_study_sites_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_subject_status.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -747,7 +543,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "subj_row_id"       
        temp_view: "ctms_ctms_study_subject_status_temp"
-       active: false
+       active: true
      - file: queries/ctms_study.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -758,7 +554,7 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_study_row_id"       
        temp_view: "ctms_study_temp"
-       active: false
+       active: true
      - file: queries/ctms_team_members.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -769,4 +565,4 @@ prod:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "pos_row_id"       
        temp_view: "ctms_team_members_temp"
-       active: false
+       active: true

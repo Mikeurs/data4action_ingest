@@ -147,7 +147,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         logger.info(f"Starting ingestion for {source_name} database queries")
 
         # Connect to source
-        if source_name == "CEDAR":
+        if source_name == "ctms":
             # Ingest each query for this source
             for i, query in enumerate(queries, 1):
                 #query_status = Status(query["target_table"])
@@ -191,7 +191,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                                 server_hostname=config['dsdi_catalog']["host"],
                                 http_path=config['dsdi_catalog']["path"],
                                 access_token=secrets[config['dsdi_catalog']["token"]],
-                                exclude_columns=query['exclude_columns'])
+                                exclude_columns=query['exclude_columns'])                        
                         query_status["query_count"] = 1
                         query_status.did_work()
                         query_status.write()

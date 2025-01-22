@@ -64,15 +64,24 @@ def write_parquet_to_azure(df, connection_string, container_name, blob_name):
         local_parquet_file = "temp.parquet"
         df.to_parquet(local_parquet_file, engine="pyarrow",coerce_timestamps="us", index=False)
 
+        #Get Source and target counts
+        source_rows = df.shape[0]
+        target_rows = len(pd.read_parquet(local_parquet_file))
+
         # Connect to Azure Blob Storage
         blob_service_client = BlobServiceClient.from_connection_string(connection_string)
         blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
 
-        # Upload the Parquet file to Azure Blob Storage
-        with open(local_parquet_file, "rb") as data:
-            blob_client.upload_blob(data, overwrite=True)
+        if int(source_rows)==int(target_rows):
+            # Upload the Parquet file to Azure Blob Storage
+            with open(local_parquet_file, "rb") as data:
+                blob_client.upload_blob(data, overwrite=True)
 
-        logger.info(f"Parquet file successfully uploaded to Azure Blob Storage: {blob_name}")
+            logger.info(f"Parquet file successfully uploaded to Azure Blob Storage: {blob_name}")
+        else:
+            logger.info(f"Parquet file not uploaded to Azure Blob Storage: {blob_name} due to count mismatch")
+            raise ValueError ("Source row counts do not match target rows")
+
     except Exception as e:
         logger.warning(f"Error writing Parquet file to Azure Blob Storage: {e}")
         raise
@@ -341,6 +350,7 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
         connection = sql.connect(server_hostname=server_hostname,
                                 http_path=http_path,
                                 access_token=access_token)
+        logger.info(f"Connection established for {server_hostname}")
         cursor = connection.cursor()
         # Ensure exclude_columns is a list
         if exclude_columns is None:
@@ -353,6 +363,8 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
             SELECT * FROM parquet.`{parquet_path}`
         """
         cursor.execute(load_sql)
+        logger.info(f"Temp view {temp_view_name} is created successfully")
+        
         # Generate hash column excluding specified columns
         all_columns_sql = f"DESCRIBE {temp_view_name}"
         columns_info = cursor.execute(all_columns_sql)
@@ -367,22 +379,35 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
             FROM {temp_view_name}
         """
         cursor.execute(hash_sql)
-        #Merge the temp view data into table
-        merge_sql = f"""
-            MERGE INTO {target_table} AS target
-            USING {temp_view_name}_with_hash AS source
-            ON target.{merge_key} = source.{merge_key}
-            WHEN MATCHED AND target.hash_key <> source.hash_key THEN
-                UPDATE SET *
-            WHEN NOT MATCHED THEN
-                INSERT *
-            WHEN NOT MATCHED BY SOURCE THEN
-                DELETE
-        """
-        cursor.execute(merge_sql)
+        logger.info(f"Temp view with hash {temp_view_name}_with_hash is created successfully")
+        if merge_key is None:
+            #Truncate and load the table
+            truncate_statement = f"TRUNCATE TABLE {target_table}"
+            cursor.execute(truncate_statement)
+            logger.info(f"Target table {target_table} truncated")
+            insert_statement = f"INSERT INTO {target_table} SELECT * FROM {temp_view_name}_with_hash"
+            cursor.execute(insert_statement)
+            logger.info(f"Data inserted into table {target_table}")
+        else:
+            #Merge the temp view data into table
+            merge_sql = f"""
+                MERGE INTO {target_table} AS target
+                USING {temp_view_name}_with_hash AS source
+                ON target.{merge_key} = source.{merge_key}
+                WHEN MATCHED AND target.hash_key <> source.hash_key THEN
+                    UPDATE SET *
+                WHEN NOT MATCHED THEN
+                    INSERT *
+                WHEN NOT MATCHED BY SOURCE THEN
+                    DELETE
+            """
+            cursor.execute(merge_sql)
+            logger.info(f"Merge operation completed successfully for {target_table}")
+
         #Close the connection
         if connection:
             connection.close()
+            logger.info("Connection successfully closed")
     except Exception as e:
         logger.warning(f"An error occurred in merge_data_with_hash_sql function: {e}")
         raise
