@@ -9,6 +9,7 @@ from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
 from dsdi_databricks_ingest.db_parq_azure import merge_data_with_hash_sql
+from dsdi_databricks_ingest.databricks_job import run_databricks_job
 
 logger = logging.getLogger("orchestrator")
 
@@ -265,6 +266,33 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
         else:
             raise ValueError("Unrecognized source database in config")
+    
+    # Execuuute Databricks Jobs
+    logger.info("Starting Databricks Jobs")
+    # Filter active databricks jobs
+    active_db_jobs = [jobs for jobs in config["db_jobs"] if jobs["active"]]
+    if active_db_jobs:
+    # Loop over each active_db_jobs
+        for job_s in active_db_jobs:
+            try:
+                job_name = job_s["job_name"]
+                logger.info(f"Job Name: {job_name}")
+                job_status = Status(job_name)
+                run_databricks_job(databricks_instance = job_s["databricks_int_url"],
+                                      databricks_token = secrets["databricks_token"],
+                                      job_id = job_s["job_id"])
+                job_status["job_count"] = 1
+                job_status.did_work()
+                job_status.write()
+            except Exception as e:
+                logger.exception(e)
+                logger.warning(f"Upload failed for {job_name}")
+                job_status.error(repr(e))
+                job_status.write()
+    else:
+        logger.info("No active Databricks Jobs")
+    logger.info("End Databricks Jobs")
+
     # closing source connection and update
     Status.write_process_status()
     Status.close()
