@@ -54,9 +54,9 @@ def upload_to_azure(
             new_file_name = f"{destination_path}{blob_name}_{timestamp}{fl_ext}"
             move_file(file_path, new_file_name)
         else:
-            raise Exception(f"File not uploaded {parquet_filename}.")
+            raise FileNotFoundError(f"File not uploaded {parquet_filename}.")
     except Exception as e:
-        logger.error(f"Error uploading file: {e}")
+        logger.info(f"Error uploading file: {e}")
         raise e
 
 

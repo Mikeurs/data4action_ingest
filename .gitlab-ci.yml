@@ -17,7 +17,7 @@ cache:
 lint:
   image: python:3.9-slim
   tags:
-    - docker
+    - k8s
   stage: test
   before_script:
     - python --version
@@ -38,15 +38,21 @@ lint:
 # Hidden job that doesn't run--jobs below will extend from this
 .docker-build:
   # Use the official docker image.
-  image: docker:cli
+  image: docker:latest
   tags: 
-    - shell
+    - k8s
   stage: build
   services:
     - docker:dind
   variables:
     DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: 1
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
   before_script:
+    - docker --version
+    - until docker info; do sleep 1; done
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   # All branches are tagged with branch/tag name
   script:
@@ -77,6 +83,8 @@ build-dev:
 
 sast:
   stage: test
+  tags: 
+  - k8s
   cache: []
   script:
     - /analyzer run
