@@ -1,5 +1,5 @@
 workbench:
-  log_dir: ~/devlogs/ctms_databricks_ingest
+  log_dir: ~/devlogs/dsdi_databricks_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
    - ravi.ruthala@beigene.com
@@ -195,7 +195,7 @@ workbench:
        temp_view: "ctms_team_members_temp"
        active: true
 dev:
-  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/ctms_databricks_ingest/logs
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
@@ -319,7 +319,7 @@ dev:
        active: true
 
 test:
-  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/ctms_databricks_ingest/logs
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
@@ -430,7 +430,7 @@ test:
        temp_view: "ctms_team_members_temp"
        active: true
 prod:
-  log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/ctms_databricks_INGEST
+  log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/dsdi_databricks_INGEST
   fernet_key: /.fernet_key
   email_recipients:
    - DSOE_SI@beigene.com

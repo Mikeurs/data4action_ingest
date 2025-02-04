@@ -2,14 +2,14 @@
 
 import logging
 import datetime as dt
-from ctms_databricks_ingest.status import Status
-from ctms_databricks_ingest.azure_blob import upload_to_azure
-from ctms_databricks_ingest.azcopy_process import sync_files_to_azure
-from ctms_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
-from ctms_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
-from ctms_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
-from ctms_databricks_ingest.db_parq_azure import merge_data_with_hash_sql
-from ctms_databricks_ingest.databricks_job import run_databricks_job
+from dsdi_databricks_ingest.status import Status
+from dsdi_databricks_ingest.azure_blob import upload_to_azure
+from dsdi_databricks_ingest.azcopy_process import sync_files_to_azure
+from dsdi_databricks_ingest.db_parq_azure import postgres_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import oracle_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import mssql_to_azure_wrapper
+from dsdi_databricks_ingest.db_parq_azure import merge_data_with_hash_sql
+from dsdi_databricks_ingest.databricks_job import run_databricks_job
 
 logger = logging.getLogger("orchestrator")
 
@@ -22,7 +22,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
     """
 
     # Connect to status database
-    Status.connect("ctms_databricks_ingest", secrets["status_connection_str"])
+    Status.connect("dsdi_databricks_ingest", secrets["status_connection_str"])
     acrhive_prefix = dt.datetime.utcnow().strftime("%Y_%m_%d_%H_%M")
 
     # Uplaod parquet files
