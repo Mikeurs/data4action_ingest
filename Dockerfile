@@ -1,4 +1,4 @@
-FROM gitlab-ea.beigenecorp.net:5050/dsoe_si/dataexe_containers/py-etl3.9.18:1.0.1
+FROM gitlab-ea.beigenecorp.net:5050/dsoe_si/dataexe_containers/py-etl3.11.9:1.0.0
 
 WORKDIR /usr/src/app
 

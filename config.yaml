@@ -47,7 +47,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_EXTERNAL_RECON.parquet
       blob: "F_EXTERNAL_RECON"
       file_ext: ".parquet"
@@ -55,7 +55,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_LLRR_ISSUE.parquet
       blob: "F_LLRR_ISSUE"
       file_ext: ".parquet"
@@ -71,7 +71,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SUBJ_INFO_SUPP.parquet
       blob: "F_SUBJ_INFO_SUPP"
       file_ext: ".parquet"
@@ -79,7 +79,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: INFO_EXTERNAL_SOURCE.parquet
       blob: "INFO_EXTERNAL_SOURCE"
       file_ext: ".parquet"
@@ -87,7 +87,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SAFETY_QUERY_RPT.parquet
       blob: "F_SAFETY_QUERY_RPT"
       file_ext: ".parquet"
@@ -95,7 +95,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -125,7 +125,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "compound_row_id"       
        temp_view: "ctms_compound_temp"
-       active: false
+       active: true
      - file: queries/ctms_milestones.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -136,7 +136,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: null      
        temp_view: "ctms_milestones_temp"
-       active: false
+       active: true
      - file: queries/ctms_regions.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -147,7 +147,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_region_row_id"       
        temp_view: "ctms_regions_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_sites.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -158,7 +158,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "site_row_id"       
        temp_view: "ctms_study_sites_temp"
-       active: false
+       active: true
      - file: queries/ctms_study_subject_status.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -169,7 +169,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "subj_row_id"       
        temp_view: "ctms_ctms_study_subject_status_temp"
-       active: false
+       active: true
      - file: queries/ctms_study.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -180,7 +180,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "ctms_study_row_id"       
        temp_view: "ctms_study_temp"
-       active: false
+       active: true
      - file: queries/ctms_team_members.sql
        container: "dsdi-volumes/dsdi_ingestion/ctms"
        archive_container: "dsdi-volumes/dsdi_ingestion/ctms/archive"
@@ -191,7 +191,7 @@ workbench:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "pos_row_id"       
        temp_view: "ctms_team_members_temp"
-       active: false
+       active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
   fernet_key: /.fernet_key
@@ -314,7 +314,7 @@ dev:
        exclude_columns: "[ETL_BY,ETL_AT]"
        merge_key: "pos_row_id"       
        temp_view: "ctms_team_members_temp"
-       active: false
+       active: true
 
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/dsdi_databricks_ingest/logs
