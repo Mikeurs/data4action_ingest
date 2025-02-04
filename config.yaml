@@ -47,7 +47,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
     - parq: F_EXTERNAL_RECON.parquet
       blob: "F_EXTERNAL_RECON"
       file_ext: ".parquet"
@@ -55,7 +55,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
     - parq: F_LLRR_ISSUE.parquet
       blob: "F_LLRR_ISSUE"
       file_ext: ".parquet"
@@ -71,7 +71,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
     - parq: F_SUBJ_INFO_SUPP.parquet
       blob: "F_SUBJ_INFO_SUPP"
       file_ext: ".parquet"
@@ -79,7 +79,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
     - parq: INFO_EXTERNAL_SOURCE.parquet
       blob: "INFO_EXTERNAL_SOURCE"
       file_ext: ".parquet"
@@ -87,7 +87,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
     - parq: F_SAFETY_QUERY_RPT.parquet
       blob: "F_SAFETY_QUERY_RPT"
       file_ext: ".parquet"
@@ -95,7 +95,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: false
+      active: true
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -110,6 +110,8 @@ workbench:
       token: "dsdicatalog_pw"
   db_jobs:
     - job_name: "RTDCA_Scheduled_job"
+      db_sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
+      db_sp_client_secret: "dsdi_sp_key"
       job_id: 544735596674468
       databricks_int_url: "https://adb-1291639392303336.16.azuredatabricks.net"
       active: true

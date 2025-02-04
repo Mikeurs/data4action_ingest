@@ -279,8 +279,9 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 logger.info(f"Job Name: {job_name}")
                 job_status = Status(job_name)
                 run_databricks_job(databricks_instance = job_s["databricks_int_url"],
-                                      databricks_token = secrets["databricks_token"],
-                                      job_id = job_s["job_id"])
+                        databricks_sp_client_id = job_s["db_sp_client_id"],
+                        databricks_sp_client_secret = secrets[job_s["db_sp_client_secret"]],
+                        job_id = job_s["job_id"])
                 job_status["job_count"] = 1
                 job_status.did_work()
                 job_status.write()
