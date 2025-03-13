@@ -47,7 +47,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_EXTERNAL_RECON.parquet
       blob: "F_EXTERNAL_RECON"
       file_ext: ".parquet"
@@ -55,7 +55,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_LLRR_ISSUE.parquet
       blob: "F_LLRR_ISSUE"
       file_ext: ".parquet"
@@ -71,7 +71,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SUBJ_INFO_SUPP.parquet
       blob: "F_SUBJ_INFO_SUPP"
       file_ext: ".parquet"
@@ -79,7 +79,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: INFO_EXTERNAL_SOURCE.parquet
       blob: "INFO_EXTERNAL_SOURCE"
       file_ext: ".parquet"
@@ -87,7 +87,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
     - parq: F_SAFETY_QUERY_RPT.parquet
       blob: "F_SAFETY_QUERY_RPT"
       file_ext: ".parquet"
@@ -95,7 +95,7 @@ workbench:
       archive_fldr: "/mnt/usrfiles/bgcrh/biostat/shannon.lewis/rtdc_alert/archive/"
       container: "rtdca/rtdca_vol/inbound/"
       az_stroage_acc: "bgnedsdidev"
-      active: true
+      active: false
   ctms:
       host: "10.67.1.6"
       port: 1521
@@ -107,7 +107,8 @@ workbench:
   dsdi_catalog:
       host: "adb-1291639392303336.16.azuredatabricks.net"
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
-      token: "dsdicatalog_pw"
+      db_sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
+      db_sp_client_secret: "dsdi_sp_key"
   db_jobs:
     - job_name: "RTDCA_Scheduled_job"
       db_sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
@@ -136,7 +137,7 @@ workbench:
        target_table: "dev_dsdicatalog.dsdi_ctms.ctms_milestones"
        table_path: "/Volumes/dev_dsdicatalog/dsdi_ctms/ctms_external/ctms_milestones.parquet"
        exclude_columns: "[ETL_BY,ETL_AT]"
-       merge_key: null      
+       merge_key: "milestone_row_id"     
        temp_view: "ctms_milestones_temp"
        active: true
      - file: queries/ctms_regions.sql
@@ -232,7 +233,8 @@ dev:
   dsdi_catalog:
       host: "adb-1291639392303336.16.azuredatabricks.net"
       path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
-      token: "dsdicatalog_pw"
+      db_sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
+      db_sp_client_secret: "dsdi_sp_key"
   db_jobs:
     - job_name: "test_databricks_job"
       job_id: 120686285308163
@@ -342,9 +344,10 @@ test:
       gva: "CTMS_CDA"
       active: true
   dsdi_catalog:
-      host: "adb-1291639392303336.16.azuredatabricks.net"
-      path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
-      token: "dsdicatalog_pw"
+      host: "adb-1619698721920304.4.azuredatabricks.net"
+      path: "/sql/1.0/warehouses/86db407cc43967a3"
+      sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
+      sp_client_secret: "dsdi_sp_key"
   db_jobs:
     - job_name: "test_databricks_job"
       job_id: 120686285308163
@@ -501,9 +504,10 @@ prod:
       gva: "CTMS_CDA"
       active: true
   dsdi_catalog:
-      host: "adb-1291639392303336.16.azuredatabricks.net"
-      path: "/sql/1.0/warehouses/6d2f6f31339a52e9"
-      token: "dsdicatalog_pw"
+      host: "adb-2731087909284099.19.azuredatabricks.net"
+      path: "/sql/1.0/warehouses/e8fbfad73a0324c2"
+      sp_client_id: "c8f9d387-2341-4c37-ba3c-ab58e2fabfc4"
+      sp_client_secret: "dsdi_sp_key"
   db_jobs:
     - job_name: "test_databricks_job"
       job_id: 120686285308163
