@@ -11,6 +11,7 @@ import pyodbc
 import oracledb
 from azure.storage.blob import BlobServiceClient
 from databricks import sql
+from databricks.sdk.core import Config, oauth_service_principal
 
 
 logger = logging.getLogger("AZURE_BLOB")
@@ -343,13 +344,20 @@ def mssql_to_azure_wrapper(mssql_config, azure_config, sql_query, archive_config
         logger.warning(f"An error occurred: {e}")
         raise
 
-def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_path, server_hostname,\
-                                         http_path, access_token, exclude_columns=None):
+def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_path,\
+        server_hostname, http_path, client_id, client_secret, exclude_columns=None):
     #Create temp view with a hash column
     try:    
-        connection = sql.connect(server_hostname=server_hostname,
+        def credential_provider():
+            config = Config(
+                host = f"https://{server_hostname}",
+                client_id=client_id,
+                client_secret=client_secret)
+            return oauth_service_principal(config)
+        #Connection for warehouse   
+        connection =  sql.connect(server_hostname=server_hostname,
                                 http_path=http_path,
-                                access_token=access_token)
+                                credentials_provider = credential_provider)
         logger.info(f"Connection established for {server_hostname}")
         cursor = connection.cursor()
         # Ensure exclude_columns is a list
@@ -370,7 +378,8 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
         columns_info = cursor.execute(all_columns_sql)
         columns = [column[0] for column in columns_info.fetchall()]
         included_columns = [col for col in columns if col not in exclude_columns]
-        hash_expr = "SHA2(CONCAT_WS(',', " + ", ".join([f"COALESCE(CAST({col} AS STRING), '')" for col in included_columns]) + "), 256)"
+        hash_expr = "SHA2(CONCAT_WS(',', " + ", "\
+            .join([f"COALESCE(CAST({col} AS STRING), '')" for col in included_columns]) + "), 256)"
         #Create temporary view with the hash column
         hash_sql = f"""
             CREATE OR REPLACE TEMPORARY VIEW {temp_view_name}_with_hash AS 
@@ -385,7 +394,7 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
             truncate_statement = f"TRUNCATE TABLE {target_table}"
             cursor.execute(truncate_statement)
             logger.info(f"Target table {target_table} truncated")
-            insert_statement = f"INSERT INTO {target_table} SELECT * FROM {temp_view_name}_with_hash"
+            insert_statement = f"INSERT INTO {target_table} ({', '.join(columns)},hash_key,etl_create_dt, etl_update_dt) SELECT *, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP FROM {temp_view_name}_with_hash"
             cursor.execute(insert_statement)
             logger.info(f"Data inserted into table {target_table}")
         else:
@@ -395,9 +404,9 @@ def merge_data_with_hash_sql(temp_view_name, target_table, merge_key, parquet_pa
                 USING {temp_view_name}_with_hash AS source
                 ON target.{merge_key} = source.{merge_key}
                 WHEN MATCHED AND target.hash_key <> source.hash_key THEN
-                    UPDATE SET *
+                    UPDATE SET {', '.join([f"{col} = source.{col}" for col in columns])},hash_key = source.hash_key, etl_update_dt = CURRENT_TIMESTAMP
                 WHEN NOT MATCHED THEN
-                    INSERT *
+                    INSERT ({', '.join(columns)},hash_key, etl_create_dt, etl_update_dt) VALUES ({', '.join([f"source.{col}" for col in columns])},source.hash_key, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 WHEN NOT MATCHED BY SOURCE THEN
                     DELETE
             """
