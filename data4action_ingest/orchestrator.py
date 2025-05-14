@@ -70,7 +70,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         #converting the column names to lower case
                         df_returned.columns = df_returned.columns.str.lower()
                         df_returned = df_returned.replace(r"\n",'').replace(r"\r",'').replace(r"\r\n",'')
-                        returned_df = handle_timestamps(df_returned,logger)
+                        returned_df = handle_timestamps(df_returned)
                         if df_returned.shape[0] == 0:
                             raise RuntimeError(
                                 f"No data returned from {source_name} database"
@@ -154,7 +154,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         df_returned.columns = df_returned.columns.str.lower()
                         df_returned = df_returned.replace(r"\n",'')\
                                         .replace(r"\r",'').replace(r"\r\n",'')
-                        returned_df = handle_timestamps(df_returned,logger)
+                        returned_df = handle_timestamps(df_returned)
                         if df_returned.shape[0] == 0:
                             raise RuntimeError(
                                 f"No data returned from {source_name} database"
