@@ -48,7 +48,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 "service_name": config['cedar']["svc"]
             }
             #Connect to Source
-            source = OracleDatabase(conn_str)      
+            source = OracleDatabase(conn_str)
 
             # Ingest each query for this source
             for i, query in enumerate(queries, 1):
@@ -93,7 +93,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         # Verify row counts are equal
                         logger.info(
                             "Verifying row counts in target tables are equal to dataframe"
-                        )                    
+                        )
                         if len(returned_df) != target_count:
                             raise RuntimeError(
                                 f"""Verification failed. Target table {query['target_table']} has
@@ -131,7 +131,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 "service_name": config['cedar']["svc"]
             }
             #Connect to Source
-            source = OracleDatabase(conn_str)  
+            source = OracleDatabase(conn_str)
 
             # Ingest each query for this source
             for i, query in enumerate(queries, 1):
@@ -152,7 +152,8 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         df_returned = source.fetchall(df=True)
                         #converting the column names to lower case
                         df_returned.columns = df_returned.columns.str.lower()
-                        df_returned = df_returned.replace(r"\n",'').replace(r"\r",'').replace(r"\r\n",'')
+                        df_returned = df_returned.replace(r"\n",'')\
+                                        .replace(r"\r",'').replace(r"\r\n",'')
                         returned_df = handle_timestamps(df_returned,logger)
                         if df_returned.shape[0] == 0:
                             raise RuntimeError(
@@ -175,7 +176,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         # Verify row counts are equal
                         logger.info(
                             "Verifying row counts in target tables are equal to dataframe"
-                        )                    
+                        )
                         if len(returned_df) != target_count:
                             raise RuntimeError(
                                 f"""Verification failed. Target table {query['target_table']} has
@@ -210,14 +211,14 @@ def orchestrate(config: dict, secrets: dict) -> None:
     Status.close()
 
 #Function identifies date column and standardizes the format to facilitate insertion into Postgres
-def handle_timestamps(df,logger):
+def handle_timestamps(df):
     """
     function identifies date column and standardizes the format for db insert.
     """
     for col in df.columns:
         if pd.api.types.is_datetime64_any_dtype(df[col]):
             logger.info(f" datatime column {col}")
-            df[col] = pd.to_datetime(df[col],format="%y-%b-%d",errors='coerce')            
+            df[col] = pd.to_datetime(df[col],format="%y-%b-%d",errors='coerce')
     #return the processed dataframe
     return df
 
@@ -240,4 +241,3 @@ def update_control(database: PsycopgDatabase, table: str, load_status: bool):
     database.execute(query)
     database.commit()
     logger.info(f"Control table updated: {table} set to {load_status=}")
-
