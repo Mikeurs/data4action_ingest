@@ -35,14 +35,14 @@ workbench:
        target_table: "ctms_actions_complete"
        target_schema: "data4action_import"
        active: true
-     - file: queries/ctms_study_subject_status.sql
-       target_table: "ctms_study_subject_status"
+     - file: queries/ctms_site_team_members.sql
+       target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
-       active: false
-     - file: queries/ctms_team_members.sql
-       target_table: "ctms_team_members"
+       active: true
+     - file: queries/ctms_site_visit.sql
+       target_table: "ctms_site_visit"
        target_schema: "data4action_import"
-       active: false
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -90,14 +90,14 @@ dev:
        target_table: "ctms_actions_complete"
        target_schema: "data4action_import"
        active: true
-     - file: queries/ctms_study_subject_status.sql
-       target_table: "ctms_study_subject_status"
+     - file: queries/ctms_site_team_members.sql
+       target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
-       active: false
-     - file: queries/ctms_team_members.sql
-       target_table: "ctms_team_members"
+       active: true
+     - file: queries/ctms_site_visit.sql
+       target_table: "ctms_site_visit"
        target_schema: "data4action_import"
-       active: false
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -137,14 +137,14 @@ test:
        target_table: "ctms_actions"
        target_schema: "data4action_import"
        active: true
-     - file: queries/ctms_study_subject_status.sql
-       target_table: "ctms_study_subject_status"
+     - file: queries/ctms_site_team_members.sql
+       target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
-       active: false
-     - file: queries/ctms_team_members.sql
-       target_table: "ctms_team_members"
+       active: true
+     - file: queries/ctms_site_visit.sql
+       target_table: "ctms_site_visit"
        target_schema: "data4action_import"
-       active: false
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -184,14 +184,14 @@ prod:
        target_table: "ctms_actions"
        target_schema: "data4action_import"
        active: true
-     - file: queries/ctms_study_subject_status.sql
-       target_table: "ctms_study_subject_status"
+     - file: queries/ctms_site_team_members.sql
+       target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
-       active: false
-     - file: queries/ctms_team_members.sql
-       target_table: "ctms_team_members"
+       active: true
+     - file: queries/ctms_site_visit.sql
+       target_table: "ctms_site_visit"
        target_schema: "data4action_import"
-       active: false
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
