@@ -22,40 +22,44 @@ workbench:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/ctms_site_list.sql
        target_table: "ctms_site_list"
        target_schema: "data4action_import"
-       active: false
+       active: true
+     - file: queries/ctms_site_contacts.sql
+       target_table: "ctms_site_contacts"
+       target_schema: "data4action_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
        target_schema: "data4action_import"
-       active: false
+       active: true
     edc:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
@@ -66,7 +70,7 @@ dev:
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
-  ctms:
+  cedar:
       host: "10.67.1.6"
       port: 1521
       svc: "ebs_PLSHPRD"
@@ -77,7 +81,6 @@ dev:
       host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
       dbname: "data4action"
       port: 5432
-      schema: "data4action_import"
       user: "data4action_dev_owner"
       password: "data4action_pw"
       active: true
@@ -107,13 +110,26 @@ dev:
        target_table: "ctms_site_visit"
        target_schema: "data4action_import"
        active: true
+     - file: queries/ctms_site_list.sql
+       target_table: "ctms_site_list"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_site_contacts.sql
+       target_table: "ctms_site_contacts"
+       target_schema: "data4action_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
        target_schema: "data4action_import"
-       active: false
+       active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "data4action_import"
+       active: true
+    edc:
+     - file: queries/edc_subject_details.sql
+       target_table: "edc_subject_details"
        target_schema: "data4action_import"
        active: true
 test:
@@ -121,7 +137,7 @@ test:
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
-  ctms:
+  cedar:
       host: "10.67.1.6"
       port: 1521
       svc: "ebs_PLSHPRD"
@@ -132,7 +148,6 @@ test:
       host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
       dbname: "data4action"
       port: 5432
-      schema: "data4action_import"
       user: "data4action_dev_owner"
       password: "data4action_pw"
       active: true
@@ -146,12 +161,28 @@ test:
        target_table: "ctms_actions"
        target_schema: "data4action_import"
        active: true
+     - file: queries/ctms_pd_complete.sql
+       target_table: "ctms_pd_complete"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_actions_complete.sql
+       target_table: "ctms_actions_complete"
+       target_schema: "data4action_import"
+       active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
        active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_site_list.sql
+       target_table: "ctms_site_list"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_site_contacts.sql
+       target_table: "ctms_site_contacts"
        target_schema: "data4action_import"
        active: true
     irt:
@@ -161,6 +192,11 @@ test:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "data4action_import"
+       active: true
+    edc:
+     - file: queries/edc_subject_details.sql
+       target_table: "edc_subject_details"
        target_schema: "data4action_import"
        active: true
 prod:
@@ -168,7 +204,7 @@ prod:
   fernet_key: /.fernet_key
   email_recipients:
    - DSOE_SI@beigene.com
-  ctms:
+  cedar:
       host: "10.67.1.6"
       port: 1521
       svc: "ebs_PLSHPRD"
@@ -179,7 +215,6 @@ prod:
       host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
       dbname: "data4action"
       port: 5432
-      schema: "data4action_import"
       user: "data4action_dev_owner"
       password: "data4action_pw"
       active: true
@@ -193,12 +228,28 @@ prod:
        target_table: "ctms_actions"
        target_schema: "data4action_import"
        active: true
+     - file: queries/ctms_pd_complete.sql
+       target_table: "ctms_pd_complete"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_actions_complete.sql
+       target_table: "ctms_actions_complete"
+       target_schema: "data4action_import"
+       active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "data4action_import"
        active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_site_list.sql
+       target_table: "ctms_site_list"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/ctms_site_contacts.sql
+       target_table: "ctms_site_contacts"
        target_schema: "data4action_import"
        active: true
     irt:
@@ -208,5 +259,10 @@ prod:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "data4action_import"
+       active: true
+    edc:
+     - file: queries/edc_subject_details.sql
+       target_table: "edc_subject_details"
        target_schema: "data4action_import"
        active: true
