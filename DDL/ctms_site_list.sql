@@ -8,6 +8,14 @@ CREATE TABLE data4action_import.ctms_site_list (
 	edc_site_num text NULL,
 	study_site_status text NULL,
 	site_name text NULL,
+	street_address text null,
+	country text null,
+	state text null,
+	city text null,
+	postal_code text null,
+	pi_last_name text null,
+	pi_first_name text null,
+	pi_email text null,
 	etl_by text NULL,
 	etl_at date NULL
 );
