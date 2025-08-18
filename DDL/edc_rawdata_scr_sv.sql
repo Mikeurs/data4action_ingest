@@ -1,6 +1,8 @@
-CREATE TABLE data4action_import.edc_subject_details (
-	study_id text NULL,
-	site_id text NULL,
-	subject_id text NULL,
-	screening_dt date NULL
+CREATE TABLE data4action_import.edc_rawdata_scr_sv (
+	studyid text NULL,
+	siteid text NULL,
+	subject text NULL,
+	svstdat text NULL,
+	etl_by text NULL,
+	etl_at date NULL
 );
