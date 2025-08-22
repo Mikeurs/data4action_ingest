@@ -60,9 +60,46 @@ workbench:
        target_table: "irt_shipment"
        target_schema: "data4action_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "data4action_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "data4action_import"
        active: true
 dev:
@@ -127,9 +164,46 @@ dev:
        target_table: "irt_shipment"
        target_schema: "data4action_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "data4action_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "data4action_import"
        active: true
 test:
@@ -194,9 +268,46 @@ test:
        target_table: "irt_shipment"
        target_schema: "data4action_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "data4action_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "data4action_import"
        active: true
 prod:
@@ -261,8 +372,45 @@ prod:
        target_table: "irt_shipment"
        target_schema: "data4action_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "data4action_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "data4action_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "data4action_import"
        active: true
