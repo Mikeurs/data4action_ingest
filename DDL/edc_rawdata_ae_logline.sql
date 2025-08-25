@@ -3,6 +3,7 @@ CREATE TABLE data4action_import.edc_rawdata_ae_logline (
     siteid text NULL,
     subject text NULL,
     instrep_num text NULL,
+    datapageid text NULL,
     recordid text NULL,
     recordposition text NULL,
     aespid1_raw text NULL,

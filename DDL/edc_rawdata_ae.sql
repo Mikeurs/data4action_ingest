@@ -3,6 +3,7 @@ CREATE TABLE data4action_import.edc_rawdata_ae (
     siteid text NULL,
     subject text NULL,
     instrep_num text NULL,
+    datapageid text NULL,
     aespid1_raw text NULL,
     aeterm1 text NULL,
     aegrpid1 text NULL,

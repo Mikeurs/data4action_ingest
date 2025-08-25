@@ -14,5 +14,6 @@ CREATE TABLE data4action_import.edc_audit_trail (
     audit_time timestamp NULL,
     audit_localized_time timestamp NULL,
 	etl_by text NULL,
-	etl_at date NULL
+	etl_at date NULL,
+    datapageid text NULL -- join from edc_rawdata_ae_logline
 );

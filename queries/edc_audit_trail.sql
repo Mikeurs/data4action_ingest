@@ -18,5 +18,5 @@ WHERE (STUDY_NAME IN ('BGB-16673-104(PROD)', 'BGB-3111-309(PROD)', 'BGB-58067-10
       'Prior/Concomitant Blood Products Transfusions',
       'Safety Report Form'
     ))
-    OR (FORM_NAME LIKE 'Adverse Events%')
+    OR (FORM_NAME LIKE 'Adverse Event%')
     );
