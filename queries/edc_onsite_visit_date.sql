@@ -128,4 +128,4 @@ SELECT
   'etl.user' AS etl_by,
   sysdate AS etl_at
 FROM base_data
-WHERE INSTANCE_NAME NOT IN ('SCR', 'UNS', 'RASUNS');
+WHERE INSTANCE_NAME NOT IN ('SCR', 'UNS', 'RASUNS')
