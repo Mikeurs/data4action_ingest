@@ -1,40 +1,25 @@
 SELECT DISTINCT
-                t5105.study_site_identification STUDY_SITE_ID,
-                t5105.study_name               STUDY ,
-                t5105.site_name                 SITE_NAME,
-                t5105.study_site_status_code   STUDY_SITE_STATUS,
-                t5105.region_name               REGION_NAME,
-                t107602.email_addr        EMAIL,
-                t130235.effective_to_dt  as END_DATE,
-                t107602.fst_name         FIRST_NAME ,
-                t107602.last_name        LAST_NAME ,
-                t130235.team_member_role ROLE ,
-                t130235.effective_from_dt  as START_DATE,
-                CASE WHEN t130235.src_eff_to_dt IS NOT NULL THEN
-                                                CASE WHEN t130235.src_eff_from_dt <= sysdate AND 
-                                                        t130235.src_eff_to_dt >= sysdate THEN 'Y'
-                                                     ELSE 'N'  END
-                                ELSE
-                                                CASE
-                                                                WHEN t130235.src_eff_from_dt <= sysdate THEN 'Y'
-                                                                ELSE 'N'
-                                                END
-                END                             AS TEAM_MEMBER_ACTIVE,
-                t130235.team_member_comments    TEAM_MEMBER_COMMENT,
-    'etl.user' AS ETL_BY,
-    SYSDATE AS ETL_AT                 
-FROM            CTMS_CDA.V_w_rxi_study_site_d T5105,
-                CTMS_CDA.V_w_rxi_study_site_team_dhl T130235,
-                CTMS_CDA.V_w_employee_d T107602
-WHERE           
-           
-t5105.row_wid = t130235.study_site_wid
-AND             t107602.row_wid = t130235.team_member_wid
-AND             t107602.delete_flg = 'N'
-AND             t107602.merge_flag = 'N'
-AND             t130235.delete_flg = 'N'
-AND             t130235.merge_flag = 'N'
-AND             Nvl(t5105.delete_flg , 'N') = 'N'
-AND             Nvl(t5105.merge_flag , 'N') = 'N'
-
-ORDER BY 2,5,1,9,8
+--psh.ROW_ID pos_row_id,
+st.SITE_NUM AS STUDY_SITE,
+ptcl.PTCL_NUM AS STUDY,
+sorg.Name AS SITE_NAME,
+st.Status_CD AS STUDY_SITE_STATUS,
+rgn.REGION_CD  AS REGION_NAME,
+c.email_addr EMAIL,
+psh.end_dt END_DATE,
+c.FST_NAME AS FIRST_NAME,
+c.LAST_NAME AS LAST_NAME,
+psh.role_cd AS ROLE,
+psh.start_dt START_DATE,
+CASE WHEN psh.END_DT IS NULL THEN 'Y' ELSE 'N' END AS TEAM_MEMBER_ACTIVE,
+psh.comments TEAM_MEMBER_COMMENT,
+'etl.user' AS etl_by,
+sysdate AS etl_at
+FROM CTMS_CDA.S_ST_POS_HST_LS psh
+INNER JOIN CTMS_CDA.V_S_PTCL_SITE_LS st ON st.row_id = psh.PTCL_SITE_ID
+LEFT JOIN CTMS_CDA.V_S_POSTN psn on psn.ROW_ID = psh.postn_id
+LEFT JOIN CTMS_CDA.V_S_CONTACT c on c.ROW_ID=psn.pr_emp_id
+LEFT JOIN CTMS_CDA.V_S_USER ur on c.ROW_ID=ur.ROW_ID 
+LEFT JOIN CTMS_CDA.s_org_ext sorg on sorg.par_row_id = st.site_org_id
+LEFT JOIN (SELECT * FROM CTMS_CDA.S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL)ptcl on ptcl.row_id = st.CL_PTCL_ID 
+LEFT JOIN (SELECT * FROM CTMS_CDA.S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NOT NULL)rgn on rgn.ROW_ID = st.PTCL_RGN_ID 
