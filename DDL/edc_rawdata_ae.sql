@@ -1,9 +1,9 @@
-CREATE TABLE data4action_import.edc_rawdata_ae (
-    studyid text NULL,
-    siteid text NULL,
+CREATE TABLE study_import.edc_rawdata_ae (
+    study_id text NULL,
+    site_id text NULL,
     subject text NULL,
     instrep_num text NULL,
-    datapageid text NULL,
+    datapage_id text NULL,
     aespid1_raw text NULL,
     aeterm1 text NULL,
     aegrpid1 text NULL,
@@ -31,6 +31,10 @@ CREATE TABLE data4action_import.edc_rawdata_ae (
     derived_action_taken_ip7 text NULL,
     aerel8 text NULL,
     derived_action_taken_ip8 text NULL,
+    aerel9 text NULL,
+    derived_action_taken_ip9 text NULL,
+    aere10 text NULL,
+    derived_action_taken_ip10 text NULL,
     derived_action_taken_ae text NULL,
 	etl_by text NULL,
 	etl_at date NULL

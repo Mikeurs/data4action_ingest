@@ -12,95 +12,99 @@ workbench:
       active: true
   data4action:
       host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "data4action"
+      dbname: "study_core"
       port: 5432
-      user: "data4action_dev_owner"
+      user: "study_core_dev_owner"
       password: "data4action_pw"
       active: true
   queries:
     ctms:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
-       target_schema: "data4action_import"
-       active: false
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_site_list.sql
        target_table: "ctms_site_list"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
+     - file: queries/ctms_study.sql
+       target_table: "ctms_study"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: false
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
@@ -125,86 +129,86 @@ dev:
     ctms:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_list.sql
        target_table: "ctms_site_list"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
@@ -229,86 +233,86 @@ test:
     ctms:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_list.sql
        target_table: "ctms_site_list"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/data4action_INGEST
@@ -333,84 +337,84 @@ prod:
     ctms:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_list.sql
        target_table: "ctms_site_list"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
-       target_schema: "data4action_import"
+       target_schema: "study_import"
        active: true

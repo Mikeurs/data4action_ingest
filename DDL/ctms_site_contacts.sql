@@ -1,4 +1,4 @@
-create table  data4action_import.ctms_site_contacts 
+create table  study_import.ctms_site_contacts 
 (
 site_contact_row_id text null,
 study text null,

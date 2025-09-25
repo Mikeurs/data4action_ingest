@@ -1,7 +1,7 @@
 -- Date of visit at Screening
 SELECT
-  REGEXP_REPLACE(STUDYID, '\(PROD\)$', '') AS STUDYID,
-  SITEID, SUBJECT, SVSTDAT,
+  REGEXP_REPLACE(STUDYID, '\\(PROD\\)$', '') AS STUDY_ID,
+  SITEID as SITE_ID, SUBJECT, SVSTDAT as SCR_SVSTDAT,
   'etl.user' AS etl_by,
   sysdate AS etl_at
 FROM CDP.SV

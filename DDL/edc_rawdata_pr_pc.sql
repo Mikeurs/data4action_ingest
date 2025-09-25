@@ -1,9 +1,9 @@
-CREATE TABLE data4action_import.edc_rawdata_pr_pc (
-    studyid text NULL,
-    siteid text NULL,
+CREATE TABLE study_import.edc_rawdata_pr_pc (
+    study_id text NULL,
+    site_id text NULL,
     subject text NULL,
-    recordid text NULL,
-    recordposition text NULL,
+    record_id text NULL,
+    record_position text NULL,
     prtrt2 text NULL,
     prstdat2 text NULL,
     prtrtint2 text NULL,

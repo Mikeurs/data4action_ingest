@@ -19,5 +19,19 @@ WITH config_ae_ip (STUDY, IP_SEQ, IP_NAME, ETL_BY, ETL_AT) AS (
   SELECT 'BGB-3111-309', 2, 'Tacrolimus', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
   SELECT 'BGB-58067-101', 1, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 2, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 3, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 5, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 7, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 8, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 9, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  UNION ALL
+  SELECT 'BGB-58067-101', 10, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
 )
 SELECT * FROM config_ae_ip

@@ -1,9 +1,9 @@
-CREATE TABLE data4action_import.edc_rawdata_fa_saf (
-    studyid text NULL,
-    siteid text NULL,
+CREATE TABLE study_import.edc_rawdata_fa_saf (
+    study_id text NULL,
+    site_id text NULL,
     subject text NULL,
-    recordid text NULL,
-    recordposition text NULL,
+    record_id text NULL,
+    record_position text NULL,
     saecaseno text NULL,
     subdat text NULL,
 	etl_by text NULL,

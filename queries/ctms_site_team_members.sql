@@ -4,6 +4,7 @@ SELECT DISTINCT
                 t5105.site_name                 SITE_NAME,
                 t5105.study_site_status_code   STUDY_SITE_STATUS,
                 t5105.region_name               REGION_NAME,
+                t130235.team_member_wid as team_member_wid,
                 t107602.email_addr        EMAIL,
                 t130235.effective_to_dt  as END_DATE,
                 t107602.fst_name         FIRST_NAME ,

@@ -1,9 +1,9 @@
-CREATE TABLE data4action_import.edc_onsite_visit_date (
-    studyid text NULL,
-    siteid text NULL,
+CREATE TABLE study_import.edc_onsite_visit_date (
+    study_id text NULL,
+    site_id text NULL,
     subject text NULL,
     instance_name text NULL,
-    datapagenum text NULL,
+    datapage_num text NULL,
     visit_date text NULL,
 	etl_by text NULL,
 	etl_at date NULL

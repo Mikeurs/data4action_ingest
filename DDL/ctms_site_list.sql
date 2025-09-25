@@ -1,4 +1,4 @@
-CREATE TABLE data4action_import.ctms_site_list (
+CREATE TABLE study_import.ctms_site_list (
 	study_num text NULL,
 	study_status text NULL,
 	study_phase text NULL,
