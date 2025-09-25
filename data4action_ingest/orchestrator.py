@@ -397,7 +397,7 @@ def update_control(database: PsycopgDatabase, table: str, load_status: bool):
     user = getpass.getuser()
     timestamp = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
     query = f"""
-    INSERT INTO data4action_import.load_control  
+    INSERT INTO study_import.load_control  
     VALUES ('{table}', {int(load_status)}::bit(1), '{user}', '{timestamp}')
     ON CONFLICT (process_name) DO UPDATE SET 
     load_status = {int(load_status)}::bit(1), etl_by = '{user}', etl_at = '{timestamp}'
