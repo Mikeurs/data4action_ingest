@@ -14,6 +14,8 @@ CREATE TABLE study_import.edc_rawdata_ae (
     aesi1 text NULL,
     aeci text NULL,
     aeout1 text NULL,
+    aehspdat1 text NULL,
+    aedisdat1 text NULL,
     derived_seriousness_criteria text NULL,
     aerel1 text NULL,
     derived_action_taken_ip1 text NULL,
