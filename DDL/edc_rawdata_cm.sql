@@ -16,8 +16,8 @@ CREATE TABLE study_import.edc_rawdata_cm (
     cmdosuot text NULL,
     cmdosfrq1 text NULL,
     cmdsfrqo1 text NULL,
-    cmstdat1 text NULL,
-    cmendat1 text NULL,
+    cmstdat1 timestamp without time zone NULL,
+    cmendat1 timestamp without time zone NULL,
     cmongo1 text NULL,
 	etl_by text NULL,
 	etl_at date NULL

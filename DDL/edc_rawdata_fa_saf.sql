@@ -5,7 +5,7 @@ CREATE TABLE study_import.edc_rawdata_fa_saf (
     record_id text NULL,
     record_position text NULL,
     saecaseno text NULL,
-    subdat text NULL,
+    subdat timestamp without time zone NULL,
 	etl_by text NULL,
 	etl_at date NULL
 );

@@ -7,9 +7,9 @@ CREATE TABLE study_import.edc_rawdata_ae_logline (
     record_id text NULL,
     record_position text NULL,
     aespid1_raw text NULL,
-    aestdat1 text NULL,
+    aestdat1 timestamp without time zone NULL,
     aetoxgr1 text NULL,
-    aeendat1 text NULL,
+    aeendat1 timestamp without time zone NULL,
 	etl_by text NULL,
 	etl_at date NULL
 );

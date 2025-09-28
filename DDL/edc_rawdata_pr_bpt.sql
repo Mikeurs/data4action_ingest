@@ -10,8 +10,8 @@ CREATE TABLE study_import.edc_rawdata_pr_bpt (
     bpt_prdosuot text NULL,
     bpt_prindc text NULL,
     bpt_praenum text NULL,
-    bpt_prstdat text NULL,
-    bpt_prendat text NULL,
+    bpt_prstdat timestamp without time zone NULL,
+    bpt_prendat timestamp without time zone NULL,
 	etl_by text NULL,
 	etl_at date NULL
 );
