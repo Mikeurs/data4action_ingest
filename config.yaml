@@ -38,7 +38,7 @@ workbench:
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_site_visit.sql
        target_table: "ctms_site_visit"
        target_schema: "study_import"
@@ -54,7 +54,7 @@ workbench:
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
-       active: true
+       active: false
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -68,39 +68,39 @@ workbench:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
        target_schema: "study_import"
-       active: true
+       active: false
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"

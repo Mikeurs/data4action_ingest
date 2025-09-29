@@ -5,11 +5,12 @@ SELECT
   STUDY_ENVIRONMENT_SITE_NUMBER, SUBJECT_NAME,
   FOLDER_ID, FOLDER_NAME, FORM_NAME, FIELD_NAME, LOG_NUMBER, RECORD_ID,
   AUDIT_ACTION, AUDIT_ACTION_TYPE, AUDIT_TIME, AUDIT_LOCALIZED_TIME,
-  NULL as DATAPAGE_ID,
+  edc_ae.DATAPAGEID as DATAPAGE_ID,
   'etl.user' AS etl_by,
   sysdate AS etl_at
 FROM
-  CAD.WC_AUDIT_TRAIL_FR
+  BIOFLOW.WC_AUDIT_TRAIL_FR edc_audit
+  left join (select distinct DATAPAGEID, RECORDID from BIOFLOW.AE_MIX) edc_ae on edc_audit.RECORD_ID = edc_ae.RECORDID
 WHERE (STUDY_NAME IN ('BGB-16673-104(PROD)', 'BGB-3111-309(PROD)', 'BGB-58067-101(PROD)'))
   AND (AUDIT_ACTION_TYPE IN ('Created', 'Entered', 'EnteredWithChangeCode', 'EnteredEmptyWithChangeCode', 'EnteredWithChangeCodeMissingCode', 'ActivatedWithReasonCode'))
   AND (

@@ -311,7 +311,8 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     with open(query["file"], "r", encoding="utf8") as f:
                         sql = f.read()
                         logger.info(f"Querying and fetching all data from {source_name}")
-                        source.execute("BEGIN APPS.INIT_GVA('CAD',null,'NA/Dummy'); END;")
+                        # use BIOFLOW to join edc_audit_trail and edc_ae_mix, from different CEDAR source shcema
+                        source.execute("BEGIN APPS.INIT_GVA('BIOFLOW',null,'NA/Dummy'); END;")
                         source.execute(sql)
                         df_returned = source.fetchall(df=True)
                         #converting the column names to lower case
