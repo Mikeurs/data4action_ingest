@@ -1,10 +1,10 @@
 SELECT DISTINCT
---psh.ROW_ID pos_row_id,
 st.SITE_NUM AS STUDY_SITE,
 ptcl.PTCL_NUM AS STUDY,
 sorg.Name AS SITE_NAME,
 st.Status_CD AS STUDY_SITE_STATUS,
 rgn.REGION_CD  AS REGION_NAME,
+psh.ROW_ID pos_row_id,
 c.email_addr EMAIL,
 psh.end_dt END_DATE,
 c.FST_NAME AS FIRST_NAME,

@@ -51,6 +51,10 @@ workbench:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_icd.sql
+       target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -64,7 +68,7 @@ workbench:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
        target_schema: "study_import"
-       active: true
+       active: false
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -118,6 +122,10 @@ dev:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_icd.sql
+       target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -131,7 +139,7 @@ dev:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
        target_schema: "study_import"
-       active: true
+       active: false
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -185,6 +193,10 @@ test:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_icd.sql
+       target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -198,7 +210,7 @@ test:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
        target_schema: "study_import"
-       active: true
+       active: false
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/data4action_INGEST
   fernet_key: /.fernet_key
@@ -252,6 +264,10 @@ prod:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_icd.sql
+       target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -265,4 +281,4 @@ prod:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
        target_schema: "study_import"
-       active: true
+       active: false
