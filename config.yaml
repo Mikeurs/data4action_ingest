@@ -55,6 +55,10 @@ workbench:
        target_table: "ctms_site_icd"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_subject_icd.sql
+       target_table: "ctms_site_subject_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -124,6 +128,10 @@ dev:
        active: true
      - file: queries/ctms_site_icd.sql
        target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icd.sql
+       target_table: "ctms_site_subject_icd"
        target_schema: "study_import"
        active: true
     irt:
@@ -197,6 +205,10 @@ test:
        target_table: "ctms_site_icd"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_subject_icd.sql
+       target_table: "ctms_site_subject_icd"
+       target_schema: "study_import"
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -266,6 +278,10 @@ prod:
        active: true
      - file: queries/ctms_site_icd.sql
        target_table: "ctms_site_icd"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icd.sql
+       target_table: "ctms_site_subject_icd"
        target_schema: "study_import"
        active: true
     irt:
