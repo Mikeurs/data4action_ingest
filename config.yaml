@@ -51,12 +51,20 @@ workbench:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_icd.sql
-       target_table: "ctms_site_icd"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_subject_icd.sql
-       target_table: "ctms_site_subject_icd"
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_region_site_icf.sql
+       target_table: "ctms_region_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -126,12 +134,20 @@ dev:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_icd.sql
-       target_table: "ctms_site_icd"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_subject_icd.sql
-       target_table: "ctms_site_subject_icd"
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_region_site_icf.sql
+       target_table: "ctms_region_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -201,12 +217,20 @@ test:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_icd.sql
-       target_table: "ctms_site_icd"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_subject_icd.sql
-       target_table: "ctms_site_subject_icd"
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_region_site_icf.sql
+       target_table: "ctms_region_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -276,12 +300,20 @@ prod:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_icd.sql
-       target_table: "ctms_site_icd"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_site_subject_icd.sql
-       target_table: "ctms_site_subject_icd"
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_region_site_icf.sql
+       target_table: "ctms_region_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
