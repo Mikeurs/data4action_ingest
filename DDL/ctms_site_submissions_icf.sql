@@ -1,4 +1,5 @@
 CREATE TABLE study_import.ctms_site_submissions_icf (
+	row_id text NULL,
 	study text NULL,
 	site_num text NULL,
 	study_site_num text NULL, 

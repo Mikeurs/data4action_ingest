@@ -1,4 +1,5 @@
-SELECT 
+SELECT
+b.row_id, 
 ptcl.ptcl_num study_num,
 rgn.region_cd region_name,
 psl.site_num study_site_num, 
