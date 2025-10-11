@@ -13,6 +13,8 @@ SEA.APPT_END_DT Approval_date,
 ptcl_doc.name protocol_icf_name,
 rgn_doc.name regional_icf_name,
 x.ATTRIB_47 comments,
+SEA.created created_on_dt,
+SEA.last_upd changed_on_dt,
 'etl.user' AS etl_by,
 sysdate AS etl_at
 FROM S_EVT_ACT SEA
@@ -22,4 +24,5 @@ LEFT JOIN (SELECT * FROM S_EVT_ACT WHERE TODO_CD = 'Informed Consent')ptcl_doc O
 LEFT JOIN (SELECT * FROM S_EVT_ACT WHERE TODO_CD = 'Informed Consent')rgn_doc ON rgn_doc.ROW_ID= x.ATTRIB_04
 LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID is null) ptcl ON ptcl.row_id = psl.CL_PTCL_ID
 LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID is not null) rgn ON rgn.row_id = psl.PTCL_RGN_ID
-WHERE ptcl.PTCL_NUM IN ('BGB-16673-104','BGB-3111-309','BGB-58067-101')
+where SEA.TODO_CD = 'Site ICD' 
+AND ptcl.PTCL_NUM IN ('BGB-16673-104','BGB-3111-309','BGB-58067-101')

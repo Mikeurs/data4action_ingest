@@ -1,37 +1,33 @@
-select
-PTCL.PTCL_NUM as Study,
-SITE.SITE_NUM as Site_num, 
-s_evt_act.row_id as submission_id,
-s_evt_act.todo_cd as submission_type,
-s_evt_act_x.attrib_07 as submission_name,
-sorg.NAME as submission_to,
-s_evt_act_x.attrib_03 as submission_status,
-s_evt_act_x.attrib_13 as submission_date_planned, --
-s_evt_act.todo_due_tm  as submission_date_baseline, --
-s_evt_act_x.attrib_29 as submission_date_actual,--
-s_evt_act_x.attrib_30 as meeting_date_planned,--
-s_evt_act_x.attrib_31 as meeting_date_actual, --
-s_evt_act_x.attrib_32 as approval_date_planned,--
-s_evt_act_x.attrib_33 as approval_date_actual,--
-s_evt_act_x.attrib_27 as Planned_contract_date,
-ver.amnd_version as protocol_version,
-s_evt_act.comments_long as submission_comments,
-usr.email_addr as submitter, 
-s_evt_act_x.attrib_12 as date_of_expiration,
-s_evt_act_x.attrib_26 as core_package_release_planned,
-s_evt_act.todo_after_tm as core_package_release_baseline,
-s_evt_act.doc_sent_dt as core_package_release_actual, -- ?
-reviewer.email_addr as reviewer,
+SELECT 
+ptcl.ptcl_num study_num,
+rgn.region_cd region_name,
+psl.site_num study_site_num, 
+'submission' icf_level,
+x.attrib_06 consent_type,
+x.ATTRIB_37 type_of_entry,
+b.appt_start_dt version_date,
+x.attrib_43 version_description,
+x.attrib_01 icf_language,
+'' monitor_verified_consent_dt,
+'' icf_signed_by_subj_dt,
+c.fst_name||' '||c.last_name pi_name, 
+b.cem_due_dt irb_ec_approval_dt,
+b.appt_end_dt approval_dt, 
+ptcl_doc.name protocol_icf_name, 
+reg_doc.name regional_icf_name,
+x.attrib_47 comments,
+b.created created_on_dt,
+b.last_upd changed_on_dt,
 'etl.user' AS etl_by,
 sysdate AS etl_at
-FROM S_EVT_ACT s_evt_act
-left join S_EVT_ACT_X s_evt_act_x on s_evt_act_x.par_row_id = s_evt_act.row_id
-LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL ) PTCL ON s_evt_act.cl_ptcl_id = PTCL.ROW_ID
-LEFT JOIN S_PTCL_SITE_LS SITE ON s_evt_act.cl_ptcl_st_id = SITE.ROW_ID
-LEFT JOIN s_org_ext sorg on sorg.par_row_id = site.site_org_id
-LEFT JOIN S_CONTACT usr ON s_evt_act_x.attrib_06 = usr.PERSON_UID
-LEFT JOIN S_CONTACT reviewer ON s_evt_act_x.attrib_36 = reviewer.PERSON_UID
-LEFT JOIN S_PTCL_VER_LS ver ON s_evt_act.x_hsgbu_ptcl_ver_id = ver.row_id
-where s_evt_act.subtype_cd = 'Submission' 
-and s_evt_act.cl_ptcl_id is not null
+FROM S_EVT_ACT b
+LEFT JOIN S_EVT_ACT p ON p.row_ID = b.PREV_ACT_ID
+LEFT JOIN S_EVT_ACT_X x ON b.ROW_ID = x.PAR_ROW_ID
+LEFT JOIN S_PTCL_SITE_LS PSL on p.CL_PTCL_ST_ID = PSL.ROW_ID
+LEFT JOIN S_CONTACT c on c.par_row_id = psl.pr_inves_con_id
+LEFT JOIN (SELECT * FROM S_EVT_ACT WHERE TODO_CD = 'Informed Consent') ptcl_doc ON ptcl_doc.ROW_ID = x.ATTRIB_03
+LEFT JOIN (SELECT * FROM S_EVT_ACT WHERE TODO_CD = 'Informed Consent') reg_doc ON reg_doc.ROW_ID = x.ATTRIB_04
+LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID is null) ptcl ON ptcl.row_id = p.CL_PTCL_ID
+LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID is not null) rgn ON rgn.row_id = psl.PTCL_RGN_ID
+WHERE b.TODO_CD = 'ICD Submission'
 and PTCL.PTCL_NUM IN ('BGB-16673-104', 'BGB-3111-309', 'BGB-58067-101')  

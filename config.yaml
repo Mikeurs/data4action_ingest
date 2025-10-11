@@ -59,23 +59,27 @@ workbench:
        target_table: "ctms_site_subject_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_region_site_icf.sql
-       target_table: "ctms_region_site_icf"
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_site_submissions.sql
        target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_informed_consent.sql
+       target_table: "ctms_informed_consent"
+       target_schema: "study_import"
+       active: false
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
        target_schema: "study_import"
-       active: true
+       active: false
     edc:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
@@ -105,19 +109,19 @@ dev:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "study_import"
@@ -142,8 +146,8 @@ dev:
        target_table: "ctms_site_subject_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_region_site_icf.sql
-       target_table: "ctms_region_site_icf"
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_site_submissions.sql
@@ -225,8 +229,8 @@ test:
        target_table: "ctms_site_subject_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_region_site_icf.sql
-       target_table: "ctms_region_site_icf"
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_site_submissions.sql
@@ -308,8 +312,8 @@ prod:
        target_table: "ctms_site_subject_icf"
        target_schema: "study_import"
        active: true
-     - file: queries/ctms_region_site_icf.sql
-       target_table: "ctms_region_site_icf"
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_site_submissions.sql
