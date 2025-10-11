@@ -1,5 +1,4 @@
 SELECT DISTINCT
---psh.ROW_ID pos_row_id,
 st.SITE_NUM AS STUDY_SITE,
 ptcl.PTCL_NUM AS STUDY,
 sorg.Name AS SITE_NAME,

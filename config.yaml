@@ -53,6 +53,25 @@ workbench:
        active: false
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
+       active: true
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_informed_consent.sql
+       target_table: "ctms_informed_consent"
        target_schema: "study_import"
        active: false
     irt:
@@ -105,7 +124,7 @@ workbench:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: true
+       active: false
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -130,19 +149,19 @@ dev:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
        target_schema: "study_import"
-       active: true
+       active: false
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "study_import"
@@ -161,6 +180,20 @@ dev:
        active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -213,7 +246,7 @@ dev:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: true
+       active: false
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -269,6 +302,20 @@ test:
        active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -321,7 +368,7 @@ test:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: true
+       active: false
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/data4action_INGEST
   fernet_key: /.fernet_key
@@ -377,6 +424,20 @@ prod:
        active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
+     - file: queries/ctms_site_icf.sql
+       target_table: "ctms_site_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_subject_icf.sql
+       target_table: "ctms_site_subject_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_protocol_region_icf.sql
+       target_table: "ctms_protocol_region_icf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_submissions.sql
+       target_table: "ctms_site_submissions_icf"
        target_schema: "study_import"
        active: true
     irt:
@@ -429,4 +490,4 @@ prod:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: true
+       active: false

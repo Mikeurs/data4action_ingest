@@ -66,7 +66,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         logger.info(f"Querying and fetching all data from {source_name}")
                         source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA' ,'', 'NA/Dummy'); END;")
                         source.execute(sql)
-                        df_returned = source.fetchall(df=True)                      
+                        df_returned = source.fetchall(df=True)
                         if df_returned.shape[0] == 0:
                             raise RuntimeError(
                                 f"No data returned from {source_name} database"
@@ -74,14 +74,14 @@ def orchestrate(config: dict, secrets: dict) -> None:
                             )
                         #converting the column names to lower case
                         df_returned.columns = df_returned.columns.str.lower()
-                        df_returned = df_returned.replace(r"\n",'').replace(r"\r",'').replace(r"\r\n",'')  
-                        #Handle timestamp nulls
+                        df_returned = df_returned.replace(r"\n",'').replace(r"\r",'').replace(r"\r\n",'')
                         returned_df = handle_timestamps(df_returned)
                         # Load to target database
                         query_status["row_count"] = len(returned_df)
                         # Load to target database
                         update_control(staging, query["target_table"], False)
                         logger.info(f"length of dataframe {len(returned_df)}")
+                        #logger.info(f"column types {returned_df.dtypes}")
                         staging.execute(
                         f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
                         )
@@ -150,7 +150,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         logger.info(f"Querying and fetching all data from {source_name}")
                         source.execute("BEGIN APPS.INIT_GVA('IRT_UB' ,'', 'NA/Dummy'); END;")
                         source.execute(sql)
-                        df_returned = source.fetchall(df=True)                      
+                        df_returned = source.fetchall(df=True)
                         if df_returned.shape[0] == 0:
                             raise RuntimeError(
                                 f"No data returned from {source_name} database"
@@ -159,8 +159,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         #converting the column names to lower case
                         df_returned.columns = df_returned.columns.str.lower()
                         df_returned = df_returned.replace(r"\n",'')\
-                                        .replace(r"\r",'').replace(r"\r\n",'')  
-                        #Handle timestamp nulls
+                                        .replace(r"\r",'').replace(r"\r\n",'')
                         returned_df = handle_timestamps(df_returned)
                         query_status["row_count"] = len(returned_df)
                         # Load to target database
