@@ -1,9 +1,10 @@
 CREATE TABLE study_import.ctms_site_subject_icf (
-	row_id text NULL,
+	row_id text null,
 	study text NULL,
 	region text NULL,
 	site_num text NULL,
 	screening_num text NULL,
+	subject_status text null,
 	type_of_entry text NULL,
 	consent_type text NULL,
 	protocol_icf_version text NULL,
@@ -19,8 +20,8 @@ CREATE TABLE study_import.ctms_site_subject_icf (
 	correct_version_date text NULL,
 	describe_deficiency text NULL,
 	"comments" text NULL,
-	created_on_dt date null,
-	changed_on_dt date null,
+	created_on_dt date NULL,
+	changed_on_dt date NULL,
 	etl_by text NULL,
 	etl_at date NULL
 );
