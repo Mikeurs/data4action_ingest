@@ -1,4 +1,5 @@
 SELECT DISTINCT
+SEA.row_id,
 ptcl.PTCL_NUM Study,
 rgn.REGION_CD Region,
 PSL.SITE_NUM Site_Num,

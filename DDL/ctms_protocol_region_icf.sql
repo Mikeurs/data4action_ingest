@@ -1,4 +1,5 @@
 CREATE TABLE study_import.ctms_protocol_region_icf (
+	row_id text NULL,
 	study text NULL,
 	region text NULL,
 	icf_level text null,

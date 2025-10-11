@@ -1,4 +1,5 @@
 SELECT
+b.row_id,
 ptcl.ptcl_num study_num, 
 ptcl.region_cd region_name,
 case when ptcl.region_cd is not null then 'region'  else 'protocol' end as icf_level,

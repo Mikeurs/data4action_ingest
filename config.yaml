@@ -75,11 +75,11 @@ workbench:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
        target_schema: "study_import"
-       active: false
+       active: true
     edc:
      - file: queries/edc_subject_details.sql
        target_table: "edc_subject_details"
