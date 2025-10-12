@@ -83,7 +83,7 @@ class PsycopgDatabase:
     def copy_from(self, rows: list[tuple], target_schema: str, target_table: str):
         """Copy data in rows to target"""
 
-        # Determine data types in target table
+        # Get column type OIDs in order - recommended over text data_types
         types = self.query(
             f"""
                 select column_name, data_type 
@@ -93,12 +93,19 @@ class PsycopgDatabase:
                 """
         )
         types = [x[1] for x in types]
-
+        # Clean rows to replace bad timestamps or invalid nulls with Python None
+        cleaned_rows = []
+        for rec in rows:
+            cleaned = tuple(
+                None if (v is pd.NaT or (isinstance(v, str) and not v.strip())) else v
+                for v in rec
+            )
+            cleaned_rows.append(cleaned)
         with self.cursor.copy(
             f"COPY {target_schema}.{target_table} FROM STDIN (FORMAT BINARY)"
         ) as copy:
             copy.set_types(types)
-            for record in rows:
+            for record in cleaned_rows:
                 copy.write_row(record)
 
     def get_row_count(self, schema: str, table: str, ):

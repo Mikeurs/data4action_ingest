@@ -87,39 +87,39 @@ workbench:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
        target_table: "edc_onsite_visit_date"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_ae_logline.sql
        target_table: "edc_rawdata_ae_logline"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_ae.sql
        target_table: "edc_rawdata_ae"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_cm.sql
        target_table: "edc_rawdata_cm"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_fa_saf.sql
        target_table: "edc_rawdata_fa_saf"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_pr_bpt.sql
        target_table: "edc_rawdata_pr_bpt"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_pr_pc.sql
        target_table: "edc_rawdata_pr_pc"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/edc_rawdata_scr_sv.sql
        target_table: "edc_rawdata_scr_sv"
        target_schema: "study_import"
-       active: false
+       active: true
     edc_cad:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
