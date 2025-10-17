@@ -76,4 +76,4 @@ WHERE  s_evt_act.todo_cd = 'Issue Action'
        AND s_evt_act_x.attrib_06 = ia_escalate.par_row_id(+)
        AND s_evt_act.created_by = ia_created.par_row_id
        AND s_evt_act.owner_per_id = s_user.par_row_id(+)
-       AND ptcl.ptcl_num in ('BGB-11417-301','BGB-3111-308'))T1000005
+       AND ptcl.ptcl_num in ('BGB-16673-104', 'BGB-3111-309', 'BGB-58067-101'))T1000005
