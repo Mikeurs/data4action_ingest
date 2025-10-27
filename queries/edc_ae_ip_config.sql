@@ -20,18 +20,18 @@ WITH config_ae_ip (STUDY, IP_SEQ, IP_NAME, ETL_BY, ETL_AT) AS (
   UNION ALL
   SELECT 'BGB-58067-101', 1, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 2, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 2, 'Pemetrexed', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 3, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 3, 'Cisplatin', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 5, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 5, 'BG-89894', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 7, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 7, 'Carboplatin', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 8, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 8, 'Paclitaxel', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 9, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 9, 'Nab-paclitaxel', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
   UNION ALL
-  SELECT 'BGB-58067-101', 10, 'BGB-58067', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
+  SELECT 'BGB-58067-101', 10, 'Tislelizumab', 'etl.user' AS etl_by, sysdate AS etl_at FROM DUAL
 )
 SELECT * FROM config_ae_ip
