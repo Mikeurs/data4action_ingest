@@ -18,7 +18,7 @@ AS select
     approval_dt,
     ''::text AS protocol_icf_name,
     ''::text AS region_icf_name,
-    ''::text AS comments,
+    comments,
 	icf_name,
 	version_no,
 	exp_dt,
@@ -86,7 +86,7 @@ UNION
     changed_on_dt,
     ''::text AS site_visit_icf,
     ''::text AS linked_site_visit_id,
-    ''::text AS subject_status
+    subject_status
    FROM study_import.ctms_site_subject_icf
 UNION
  select
