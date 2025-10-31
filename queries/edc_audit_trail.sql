@@ -12,13 +12,15 @@ FROM
   BIOFLOW.WC_AUDIT_TRAIL_FR edc_audit
   left join (select distinct DATAPAGEID, RECORDID from BIOFLOW.AE_MIX) edc_ae on edc_audit.RECORD_ID = edc_ae.RECORDID
 WHERE (STUDY_NAME IN ('BGB-16673-104(PROD)', 'BGB-3111-309(PROD)', 'BGB-58067-101(PROD)'))
-  AND (AUDIT_ACTION_TYPE IN ('Created', 'Entered', 'EnteredWithChangeCode', 'EnteredEmptyWithChangeCode', 'EnteredWithChangeCodeMissingCode', 'ActivatedWithReasonCode'))
   AND (
-    (FORM_NAME IN (
-      'Prior/Concomitant Medications',
-      'Prior/Concomitant Procedures/Surgeries',
-      'Prior/Concomitant Blood Products Transfusions',
-      'Safety Report Form'
-    ))
-    OR (FORM_NAME LIKE 'Adverse Event%')
+    -- action for ae/cm/pr_pc/pr_bpt
+    (
+      (AUDIT_ACTION_TYPE IN ('Created', 'Entered', 'EnteredWithChangeCode', 'EnteredEmptyWithChangeCode', 'EnteredWithChangeCodeMissingCode', 'ActivatedWithReasonCode'))
+      AND (
+        (FORM_NAME IN ('Prior/Concomitant Medications', 'Prior/Concomitant Procedures/Surgeries', 'Prior/Concomitant Blood Products Transfusions', 'Safety Report Form'))
+        OR (FORM_NAME LIKE 'Adverse Event%')
+      )
     )
+    -- action for subject
+    OR (AUDIT_ACTION = 'DataPage created.' AND FORM_NAME = 'Subject')
+  )
