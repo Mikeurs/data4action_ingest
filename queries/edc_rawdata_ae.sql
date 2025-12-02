@@ -124,18 +124,16 @@ SELECT
     CASE WHEN AEACN_NA9 = 1 THEN 'Not applicable, ' ELSE '' END,
     ', '
   ) AS DERIVED_ACTION_TAKEN_IP9,
-  NULL as AEREL10,
-  NULL as DERIVED_ACTION_TAKEN_IP10,
-  -- AEREL10,
-  -- RTRIM(
-  --   CASE WHEN AEACN_NO10 = 1 THEN 'Dose not changed, ' ELSE '' END ||
-  --   CASE WHEN AEACN_DR10 = 1 THEN 'Dose reduced, ' ELSE '' END ||
-  --   CASE WHEN AEACN_DW10 = 1 THEN 'Drug withdrawn, ' ELSE '' END ||
-  --   CASE WHEN AEACN_DI10 = 1 THEN 'Drug interrupted, ' ELSE '' END ||
-  --   CASE WHEN AEACN_RD10 = 1 THEN 'Dose rate reduced, ' ELSE '' END ||
-  --   CASE WHEN AEACN_NA10 = 1 THEN 'Not applicable, ' ELSE '' END,
-  --   ', '
-  -- ) AS DERIVED_ACTION_TAKEN_IP10,
+  AEREL10,
+  RTRIM(
+    CASE WHEN AEACN_NO10 = 1 THEN 'Dose not changed, ' ELSE '' END ||
+    -- CASE WHEN AEACN_DR10 = 1 THEN 'Dose reduced, ' ELSE '' END ||
+    CASE WHEN AEACN_DW10 = 1 THEN 'Drug withdrawn, ' ELSE '' END ||
+    CASE WHEN AEACN_DI10 = 1 THEN 'Drug interrupted, ' ELSE '' END ||
+    CASE WHEN AEACN_RD10 = 1 THEN 'Dose rate reduced, ' ELSE '' END ||
+    CASE WHEN AEACN_NA10 = 1 THEN 'Not applicable, ' ELSE '' END,
+    ', '
+  ) AS DERIVED_ACTION_TAKEN_IP10,
   RTRIM(
     CASE WHEN UPPER(AEACNOTH_YN1) = 'No' THEN 'No action taken, ' ELSE '' END ||
     CASE WHEN UPPER(AEACNOTH_CM1) = 'YES' THEN 'Concomitant medication, ' ELSE '' END ||
