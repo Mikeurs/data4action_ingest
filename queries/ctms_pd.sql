@@ -101,4 +101,4 @@ WHERE  s_evt_act.todo_cd = 'Protocol Deviation'
        AND s_ptcl_site_ls.pr_inves_con_id = s_contact.par_row_id(+)
        AND s_evt_act.x_hsgbu_ipd_escl_assign_to =
            ipd_escl_assign_to.par_row_id(+) 
-       AND ptcl.ptcl_num in ('BGB-11417-301','BGB-3111-308') ) T1000005
+       AND ptcl.ptcl_num in ('BGB-16673-104', 'BGB-3111-309', 'BGB-58067-101') ) T1000005

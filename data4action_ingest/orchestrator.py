@@ -205,7 +205,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     logger.info(f"Ingestion complete for {query['target_table']}")
                 query_status.write()
             source.close()
-        elif source_name == "edc":
+        elif source_name == "edc_cdp":
             conn_str = {
                 "user": config['cedar']["user"],
                 "password": secrets[config['cedar']["password"]],                
@@ -242,6 +242,91 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         df_returned.columns = df_returned.columns.str.lower()
                         df_returned = df_returned.replace(r"\n",'')\
                                         .replace(r"\r",'').replace(r"\r\n",'')
+                        #Handle timestamp nulls
+                        returned_df = handle_timestamps(df_returned)
+                        query_status["row_count"] = len(returned_df)
+                        # Load to target database
+                        update_control(staging, query["target_table"], False)
+                        logger.info(f"length of dataframe {len(returned_df)}")
+                        staging.execute(
+                        f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
+                        )
+                        staging.copy_from(list(returned_df.itertuples(index=False, name=None)),
+                                                query["target_schema"],
+                                                query["target_table"])
+                        target_count = staging.get_row_count(
+                            query["target_schema"], query["target_table"]
+                        )
+                        # Verify row counts are equal
+                        logger.info(
+                            "Verifying row counts in target tables are equal to dataframe"
+                        )
+                        if len(returned_df) != target_count:
+                            raise RuntimeError(
+                                f"""Verification failed. Target table {query['target_table']} has
+                                    {(target_count)} rows but query result
+                                    had {len(returned_df)} rows.""")
+                        logger.info(
+                            f"""Verification passed. Both query result and
+                            target table have {len(returned_df)} rows."""
+                        )
+                        staging.commit()
+                        update_control(staging, query["target_table"], True)
+                        query_status["query_count"] = 1
+                        query_status.did_work()
+                        query_status.write()
+                except Exception as e:
+                    logger.exception(e)
+                    logger.warning(
+                        f"Ingestion failed for query {query['target_table']}"
+                        f" from {source_name} database"
+                    )
+                    query_status.error(repr(e))
+                    staging.connection.rollback()
+                    continue
+                else:
+                    logger.info(f"Ingestion complete for {query['target_table']}")
+                query_status.write()
+            source.close()
+        elif source_name == "edc_cad":
+            conn_str = {
+                "user": config['cedar']["user"],
+                "password": secrets[config['cedar']["password"]],                
+                "host": config['cedar']["host"],
+                "port": config['cedar']["port"],
+                "service_name": config['cedar']["svc"]
+            }
+            #Connect to Source
+            source = OracleDatabase(conn_str)
+
+            # Ingest each query for this source
+            for i, query in enumerate(queries, 1):
+                query_status = Status(query["target_table"])
+                logger.info(
+                    f"Beginning ingestion on query {query['file']} "
+                    f"({i} of {len(queries)} for {source_name})"
+                )
+                # pylint: disable=broad-exception-caught
+                # Catch any exception for the given query, log it, and move to the next
+                try:
+                    logger.info(f"source Name: {source_name}")
+                    with open(query["file"], "r", encoding="utf8") as f:
+                        sql = f.read()
+                        logger.info(f"Querying and fetching all data from {source_name}")
+                        # use BIOFLOW to join edc_audit_trail and edc_ae_mix, from different CEDAR source shcema
+                        source.execute("BEGIN APPS.INIT_GVA('BIOFLOW',null,'NA/Dummy'); END;")
+                        source.execute(sql)
+                        df_returned = source.fetchall(df=True)
+                        if df_returned.shape[0] == 0:
+                            raise RuntimeError(
+                                f"No data returned from {source_name} database"
+                                f" for query {query['target_table']}"
+                            )
+                        #converting the column names to lower case
+                        df_returned.columns = df_returned.columns.str.lower()
+                        df_returned = df_returned.replace(r"\n",'')\
+                                        .replace(r"\r",'').replace(r"\r\n",'')
+                        #Handle null timestamps
                         returned_df = handle_timestamps(df_returned)
                         query_status["row_count"] = len(returned_df)
                         # Load to target database

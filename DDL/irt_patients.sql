@@ -1,4 +1,4 @@
-CREATE TABLE data4action_import.irt_patient (
+CREATE TABLE study_import.irt_patient (
 	study_identifier text NULL,
 	is_open_blind_study text NULL,
 	patient_identifier text NULL,

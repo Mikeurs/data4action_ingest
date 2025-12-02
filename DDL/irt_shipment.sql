@@ -1,4 +1,4 @@
-CREATE TABLE data4action_import.irt_shipment (
+CREATE TABLE study_import.irt_shipment (
 	study_identifier text NULL,
 	country text NULL,
 	site_identifier text NULL,

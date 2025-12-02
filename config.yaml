@@ -2,7 +2,7 @@ workbench:
   log_dir: ~/devlogs/data4action_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
-   - ravi.ruthala@beigene.com
+   - changming.yang@beigene.com
   cedar:
       host: "10.67.1.6"
       port: 1521
@@ -51,6 +51,10 @@ workbench:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_study.sql
+       target_table: "ctms_study"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_site_icf.sql
        target_table: "ctms_site_icf"
        target_schema: "study_import"
@@ -70,7 +74,7 @@ workbench:
      - file: queries/ctms_informed_consent.sql
        target_table: "ctms_informed_consent"
        target_schema: "study_import"
-       active: false
+       active: true
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -80,11 +84,48 @@ workbench:
        target_table: "irt_shipment"
        target_schema: "study_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
        target_schema: "study_import"
-       active: false
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "study_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
+       target_schema: "study_import"
+       active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -138,6 +179,10 @@ dev:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_study.sql
+       target_table: "ctms_study"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_site_icf.sql
        target_table: "ctms_site_icf"
        target_schema: "study_import"
@@ -163,9 +208,46 @@ dev:
        target_table: "irt_shipment"
        target_schema: "study_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "study_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: false
 test:
@@ -221,6 +303,10 @@ test:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_study.sql
+       target_table: "ctms_study"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_site_icf.sql
        target_table: "ctms_site_icf"
        target_schema: "study_import"
@@ -246,9 +332,46 @@ test:
        target_table: "irt_shipment"
        target_schema: "study_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "study_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: false
 prod:
@@ -304,6 +427,10 @@ prod:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_study.sql
+       target_table: "ctms_study"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_site_icf.sql
        target_table: "ctms_site_icf"
        target_schema: "study_import"
@@ -329,8 +456,45 @@ prod:
        target_table: "irt_shipment"
        target_schema: "study_import"
        active: true
-    edc:
-     - file: queries/edc_subject_details.sql
-       target_table: "edc_subject_details"
+    edc_cdp:
+     - file: queries/edc_ae_ip_config.sql # config file directily
+       target_table: "edc_ae_ip_config"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_onsite_visit_date.sql # config file generated query, run in cdp schema
+       target_table: "edc_onsite_visit_date"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae_logline.sql
+       target_table: "edc_rawdata_ae_logline"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_ae.sql
+       target_table: "edc_rawdata_ae"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_cm.sql
+       target_table: "edc_rawdata_cm"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_fa_saf.sql
+       target_table: "edc_rawdata_fa_saf"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_bpt.sql
+       target_table: "edc_rawdata_pr_bpt"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_pr_pc.sql
+       target_table: "edc_rawdata_pr_pc"
+       target_schema: "study_import"
+       active: true
+     - file: queries/edc_rawdata_scr_sv.sql
+       target_table: "edc_rawdata_scr_sv"
+       target_schema: "study_import"
+       active: true
+    edc_cad:
+     - file: queries/edc_audit_trail.sql
+       target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: false
