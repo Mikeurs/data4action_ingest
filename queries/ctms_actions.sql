@@ -56,14 +56,14 @@ from (SELECT ptcl.ptcl_num                AS study,
        s_evt_act.last_upd           Updated,
        s_evt_act.last_upd_by        Updated_By,
        s_evt_act.X_HSGBU_ATTRIB_03 Issue_severity
-FROM   CTMS_CDA.V_s_evt_act s_evt_act,
-       CTMS_CDA.V_s_evt_act_x s_evt_act_x,
-       CTMS_CDA.V_s_ptcl_site_ls s_ptcl_site_ls,
+FROM   s_evt_act s_evt_act,
+       s_evt_act_x s_evt_act_x,
+       s_ptcl_site_ls s_ptcl_site_ls,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NULL) ptcl,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NOT NULL) rgn,
        s_user ia_escalate,
        s_user ia_created,

@@ -19,9 +19,9 @@ c.FST_NAME pi_first_name,
 c.email_addr pi_email,
 'etl.user' AS etl_by,
 sysdate AS etl_at
-FROM CTMS_CDA.V_S_PTCL_SITE_LS site
-LEFT JOIN CTMS_CDA.V_s_cl_ptcl_ls st on site.cl_ptcl_id = st.row_id
-LEFT JOIN (SELECT * FROM CTMS_CDA.V_s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NOT NULL)reg on site.PTCL_RGN_ID = reg.row_id
-LEFT JOIN ctms_cda.s_org_ext sorg on sorg.par_row_id = site.site_org_id
-LEFT JOIN CTMS_CDA.s_addr_per adr on adr.row_id = sorg.PR_ADDR_ID
-LEFT JOIN ctms_cda.S_CONTACT c on c.par_row_id = site.pr_inves_con_id
+FROM S_PTCL_SITE_LS site
+LEFT JOIN s_cl_ptcl_ls st on site.cl_ptcl_id = st.row_id
+LEFT JOIN (SELECT * FROM s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NOT NULL)reg on site.PTCL_RGN_ID = reg.row_id
+LEFT JOIN s_org_ext sorg on sorg.par_row_id = site.site_org_id
+LEFT JOIN s_addr_per adr on adr.row_id = sorg.PR_ADDR_ID
+LEFT JOIN S_CONTACT c on c.par_row_id = site.pr_inves_con_id

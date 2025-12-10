@@ -1,6 +1,6 @@
 WITH IND_VAL AS (
 SELECT DISTINCT DESC_TEXT, VAL
-FROM CTMS_CDA.v_s_lst_of_val
+FROM s_lst_of_val
 WHERE TYPE ='CLNCL_PROG_INDICATION'
 )
 SELECT 
@@ -59,10 +59,10 @@ st.X_HSGBU_EDC_ENV AS edc_env,
 st.X_HSGBU_ENR_FORM AS edc_enrollment_form,
 'etl.user' AS etl_by,
 sysdate AS etl_at
-FROM CTMS_CDA.v_s_cl_ptcl_ls st
-LEFT JOIN CTMS_CDA.v_s_prod_int pgd on pgd.row_id = st.prdint_id 
-LEFT JOIN CTMS_CDA.v_s_cl_pgm_App_ls pga on pga.row_id = st.pgm_appln_id
+FROM s_cl_ptcl_ls st
+LEFT JOIN s_prod_int pgd on pgd.row_id = st.prdint_id 
+LEFT JOIN s_cl_pgm_App_ls pga on pga.row_id = st.pgm_appln_id
 LEFT JOIN IND_VAL va on va.val = pga.Indicator_cd
-LEFT JOIN CTMS_CDA.v_s_cl_pgm_ls pgl on pgl.row_Id = st.CL_PGM_ID
+LEFT JOIN s_cl_pgm_ls pgl on pgl.row_Id = st.CL_PGM_ID
 WHERE PAR_PTCL_ID IS NULL
 ORDER BY 2

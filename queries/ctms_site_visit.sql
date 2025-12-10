@@ -41,15 +41,15 @@ SELECT
 	  ,v.LAST_UPD AS UPDATE_DATE
 	  ,'etl.user' AS ETL_BY
 	  , SYSDATE AS ETL_AT
-FROM CTMS_CDA.V_S_EVT_ACT v
-INNER JOIN CTMS_CDA.V_S_PTCL_SITE_LS st ON st.row_id = v.CL_PTCL_ST_ID
-LEFT JOIN ctms_cda.V_S_CONTACT c on c.par_row_id = st.pr_inves_con_id
-LEFT JOIN ctms_cda.v_s_org_ext sorg on sorg.par_row_id = st.site_org_id
-LEFT JOIN (SELECT * FROM CTMS_CDA.v_s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NULL) stdy ON stdy.row_id = st.cl_ptcl_id 
-LEFT JOIN (SELECT * FROM CTMS_CDA.v_s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.row_id = st.PTCL_RGN_ID
-LEFT JOIN CTMS_CDA.V_S_EVT_ACT_LSX lsx ON lsx.PAR_ROW_ID = v.row_id
+FROM S_EVT_ACT v
+INNER JOIN S_PTCL_SITE_LS st ON st.row_id = v.CL_PTCL_ST_ID
+LEFT JOIN S_CONTACT c on c.par_row_id = st.pr_inves_con_id
+LEFT JOIN s_org_ext sorg on sorg.par_row_id = st.site_org_id
+LEFT JOIN (SELECT * FROM s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NULL) stdy ON stdy.row_id = st.cl_ptcl_id 
+LEFT JOIN (SELECT * FROM s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.row_id = st.PTCL_RGN_ID
+LEFT JOIN S_EVT_ACT_LSX lsx ON lsx.PAR_ROW_ID = v.row_id
 LEFT JOIN USER_S ur on lsx.APPROVER_ID=ur.ROW_ID
 LEFT JOIN USER_S rev_ur on lsx.REVIEWER_ID =rev_ur.ROW_ID
 LEFT JOIN USER_S cr_ur on v.created_by =cr_ur.ROW_ID
-LEFT JOIN CTMS_CDA.V_S_EVT_ACT_x x ON x.PAR_ROW_ID = v.ROW_ID 
+LEFT JOIN S_EVT_ACT_x x ON x.PAR_ROW_ID = v.ROW_ID 
 WHERE v.SUBTYPE_CD = 'Site Visit'

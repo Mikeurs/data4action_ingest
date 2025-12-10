@@ -74,14 +74,14 @@ from
        s_evt_act.CEM_PLAN_END_DT AS MM_Review_Complete_Date, 
        s_evt_act.ASSESS_1 AS Programmed_PD,
        s_evt_act_x.attrib_03 as subject_number
-FROM   CTMS_CDA.V_s_evt_act s_evt_act,
-       CTMS_CDA.V_s_evt_act_x s_evt_act_x,
-       CTMS_CDA.V_s_ptcl_site_ls s_ptcl_site_ls,
+FROM   s_evt_act s_evt_act,
+       s_evt_act_x s_evt_act_x,
+       s_ptcl_site_ls s_ptcl_site_ls,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NULL) ptcl,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NOT NULL) rgn,
        s_user reviewer,
        s_user pd_created,
