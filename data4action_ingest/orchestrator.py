@@ -64,7 +64,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     with open(query["file"], "r", encoding="utf8") as f:
                         sql = f.read()
                         logger.info(f"Querying and fetching all data from {source_name}")
-                        source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA' ,'', 'NA/Dummy'); END;")
+                        source.execute("BEGIN APPS.INIT_GVA('CTMS' ,'', 'NA/Dummy'); END;")
                         source.execute(sql)
                         df_returned = source.fetchall(df=True)
                         if df_returned.shape[0] == 0:
