@@ -7,5 +7,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY config.yaml pyproject.toml secrets ./
 COPY data4action_ingest ./data4action_ingest/
+COPY queries ./queries/
 
 ENTRYPOINT ["python", "-m", "data4action_ingest"]
