@@ -2,7 +2,7 @@ workbench:
   log_dir: ~/devlogs/data4action_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
-   - changming.yang@beigene.com
+   - changming.yang@beigene.com;ravi.ruthala@beigene.com
   cedar:
       host: "10.67.1.6"
       port: 1521
@@ -74,7 +74,7 @@ workbench:
      - file: queries/ctms_informed_consent.sql
        target_table: "ctms_informed_consent"
        target_schema: "study_import"
-       active: true
+       active: false
     irt:
      - file: queries/irt_patient_dataset.sql
        target_table: "irt_patient"
@@ -150,19 +150,19 @@ dev:
      - file: queries/ctms_pd.sql
        target_table: "ctms_pd"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/ctms_actions.sql
        target_table: "ctms_actions"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/ctms_pd_complete.sql
        target_table: "ctms_pd_complete"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/ctms_actions_complete.sql
        target_table: "ctms_actions_complete"
        target_schema: "study_import"
-       active: false
+       active: true
      - file: queries/ctms_site_team_members.sql
        target_table: "ctms_site_team_members"
        target_schema: "study_import"
@@ -249,7 +249,7 @@ dev:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: false
+       active: true
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -373,7 +373,7 @@ test:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: false
+       active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/data4action_INGEST
   fernet_key: /.fernet_key
