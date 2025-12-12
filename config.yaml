@@ -461,4 +461,4 @@ prod:
      - file: queries/edc_audit_trail.sql
        target_table: "edc_audit_trail"
        target_schema: "study_import"
-       active: false
+       active: true
