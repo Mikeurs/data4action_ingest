@@ -140,9 +140,9 @@ dev:
       active: true
   data4action:
       host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "data4action"
+      dbname: "study_core"
       port: 5432
-      user: "data4action_dev_owner"
+      user: "study_core_dev_owner"
       password: "data4action_pw"
       active: true
   queries:
@@ -263,10 +263,10 @@ test:
       password: "cedar_pw"
       active: true
   data4action:
-      host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+      host: "bg-beone-db-t-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
       dbname: "data4action"
       port: 5432
-      user: "data4action_dev_owner"
+      user: "data4action_test_owner"
       password: "data4action_pw"
       active: true
   queries:
@@ -387,10 +387,10 @@ prod:
       password: "cedar_pw"
       active: true
   data4action:
-      host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
-      dbname: "data4action"
+      host: "bg-beone-db-p-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+      dbname: "study_core"
       port: 5432
-      user: "data4action_dev_owner"
+      user: "study_core_prod_owner"
       password: "data4action_pw"
       active: true
   queries:
