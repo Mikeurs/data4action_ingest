@@ -1,5 +1,8 @@
-SELECT  subj_row_id,
-        site_row_id,
+SELECT  
+        subj_row_id,
+        ptcl.PTCL_NUM study,
+        reg.REGION_CD region,
+        st.SITE_NUM,
         subj_num,
         subj_cohort,
         scrn_dt,
@@ -30,4 +33,7 @@ FROM V_S_CL_SUBJ_ST_LS SBT
 RIGHT JOIN V_S_CL_SUBJ_LS SB ON SB.ROW_ID=SBT.PAR_SUBJ_ID
 GROUP BY SB.ROW_ID, SB.SUBJ_NUM,
 SB.PTCL_SITE_ID,
-SB.X_HSGBU_EDC_COHORT)
+SB.X_HSGBU_EDC_COHORT) subj
+LEFT JOIN CTMS_CDA.S_PTCL_SITE_LS st ON subj.site_row_id = st.row_id
+LEFT JOIN (SELECT * FROM CTMS_CDA.V_s_cl_ptcl_ls  WHERE PAR_PTCL_ID IS NULL) ptcl on st.cl_ptcl_id = ptcl.row_id
+LEFT JOIN (SELECT * FROM CTMS_CDA.V_s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NOT NULL)reg on st.PTCL_RGN_ID = reg.row_id
