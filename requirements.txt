@@ -44,8 +44,8 @@ pexpect==4.9.0
 platformdirs==4.2.1
 prompt-toolkit==3.0.43
 psutil==5.9.8
-psycopg==3.1.18
-psycopg-binary==3.1.18
+psycopg==3.2.1
+psycopg-binary==3.2.1
 psycopg-pool==3.2.1
 ptyprocess==0.7.0
 pure-eval==0.2.2
@@ -76,3 +76,4 @@ tzdata==2024.1
 urllib3==2.2.1
 wcwidth==0.2.13
 zipp==3.18.1
+uuid==1.30

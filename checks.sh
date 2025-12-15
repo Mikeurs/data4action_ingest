@@ -1,4 +1,4 @@
 #!/bin/bash
-pylint dsdi_databricks_ingest
-mypy dsdi_databricks_ingest
-bandit dsdi_databricks_ingest -r -c pyproject.toml
+pylint data4action_ingest
+mypy data4action_ingest
+bandit data4action_ingest -r -c pyproject.toml
