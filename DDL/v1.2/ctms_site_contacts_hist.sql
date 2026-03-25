@@ -1,0 +1,27 @@
+create table  study_import.ctms_site_contacts_hist 
+(
+site_contact_row_id text null,
+study text null,
+region text null,
+study_site text null,
+site_name text null,
+study_site_status text null,
+first_name text null,
+last_name text null,
+email_address text null,
+type text null,
+address text null,
+city text null,
+state text null,
+zipcode text null,
+country text null,
+start_dt date null,
+end_dt date null,
+comments text null,
+safety_portal text null,
+send_queries text null,
+row_created_datetime timestamp null,
+row_last_upd_datetime timestamp null,
+etl_by text null,
+etl_at date null
+)

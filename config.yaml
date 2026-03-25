@@ -43,6 +43,10 @@ workbench:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -157,6 +161,10 @@ dev:
        active: true
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_study.sql
@@ -275,6 +283,10 @@ test:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -389,6 +401,10 @@ prod:
        active: true
      - file: queries/ctms_site_contacts.sql
        target_table: "ctms_site_contacts"
+       target_schema: "study_import"
+       active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
        target_schema: "study_import"
        active: true
      - file: queries/ctms_study.sql
