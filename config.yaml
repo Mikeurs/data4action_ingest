@@ -80,6 +80,10 @@ workbench:
        target_table: "irt_site_stock_detail"
        target_schema: "study_import"
        active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
+       target_schema: "study_import"
+       active: true
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
@@ -202,6 +206,10 @@ dev:
        active: true
      - file: queries/irt_site_stock_detail.sql
        target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
@@ -328,6 +336,10 @@ test:
        target_table: "irt_site_stock_detail"
        target_schema: "study_import"
        active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
+       target_schema: "study_import"
+       active: true
     edc_cdp:
      - file: queries/edc_ae_ip_config.sql # config file directily
        target_table: "edc_ae_ip_config"
@@ -450,6 +462,10 @@ prod:
        active: true
      - file: queries/irt_site_stock_detail.sql
        target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
