@@ -1,6 +1,8 @@
 """Orchestrate the ingestion process."""
 
 import logging
+import os
+import shutil
 import getpass
 import datetime as dt
 import pandas as pd
@@ -374,6 +376,87 @@ def orchestrate(config: dict, secrets: dict) -> None:
             source.close()
         else:
             raise ValueError("Unrecognized source database in config")
+
+
+
+    # AWS Arrow file processing logic
+    if "aws_file" in config:
+        logger.info("Starting AWS Arrow file ingestion process")
+
+        for file_category, file_configs in config["aws_file"].items():
+            for conf in file_configs:
+                if not conf.get("active", False):
+                    continue
+
+                file_status = Status(conf["target_table"])
+                try:
+                    # 1. file backup
+                    utc_timestamp = dt.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+                    src_file = os.path.join(conf["file_path"], conf["file_name"])
+                    bkp_file = os.path.join(
+                        conf["bkp_path"], 
+                        f"{utc_timestamp}_{conf['file_name']}"
+                    )
+                    
+                    os.makedirs(conf["bkp_path"], exist_ok=True)
+                    shutil.copy2(src_file, bkp_file)
+                    logger.info(f"Backup created: {bkp_file}")
+
+                    # 2. read and process file
+                    df = pd.read_feather(bkp_file)
+                    
+                    # column rename
+                    column_mapping = {c["original"]: c["rename"] for c in conf["selected_columns"]}
+                    df = df.rename(columns=column_mapping)
+                    
+                    # column select order
+                    df = df[[c["rename"] for c in conf["selected_columns"]]]
+
+                    # add etl_* columns
+                    df["etl_by"] = "etl.user"
+                    df["etl_at"] = dt.datetime.utcnow().date()
+
+                    # 3. write to target DB
+                    update_control(staging, conf["target_table"], False)
+                    
+                    with staging.connection.cursor() as cursor:
+                        # clean all rows
+                        cursor.execute(
+                            f"TRUNCATE TABLE {conf['target_schema']}.{conf['target_table']}"
+                        )
+                        
+                        # copy full table to target
+                        staging.copy_from(
+                            list(df.itertuples(index=False, name=None)),
+                            target_schema=conf["target_schema"],
+                            target_table=conf["target_table"]
+                        )
+                        
+                        # validate count of rows
+                        target_count = staging.get_row_count(
+                            conf["target_schema"], conf["target_table"]
+                        )
+                        if len(df) != target_count:
+                            raise RuntimeError(
+                                f"Row count mismatch: Source({len(df)}) vs Target({target_count})"
+                            )
+                    
+                    staging.commit()
+                    update_control(staging, conf["target_table"], True)
+                    
+                    # update status
+                    file_status["row_count"] = len(df)
+                    file_status["query_count"] = 1
+                    file_status.did_work()
+                    logger.info(f"Successfully loaded {len(df)} rows to {conf['target_table']}")
+
+                except Exception as e:
+                    logger.exception(f"Failed to process {conf['file_name']}")
+                    staging.connection.rollback()
+                    file_status.error(repr(e))
+                finally:
+                    file_status.write()
+
     # closing source connection and update
     Status.write_process_status()
     Status.close()
