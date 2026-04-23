@@ -393,21 +393,21 @@ def orchestrate(config: dict, secrets: dict) -> None:
             utc_timestamp = dt.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
             src_file = os.path.join(file_configs["file_path"], file_configs["file_name"])
             bkp_file = os.path.join(
-                file_configs["bkp_path"], 
+                file_configs["bkp_path"],
                 f"{utc_timestamp}_{file_configs['file_name']}"
             )
-            
+
             os.makedirs(file_configs["bkp_path"], exist_ok=True)
             shutil.copy2(src_file, bkp_file)
             logger.info(f"Backup created: {bkp_file}")
 
             # 2. read and process file
             df = pd.read_feather(bkp_file)
-            
+
             # column rename
             column_mapping = {c["original"]: c["rename"] for c in file_configs["selected_columns"]}
             df = df.rename(columns=column_mapping)
-            
+
             # column select order
             df = df[[c["rename"] for c in file_configs["selected_columns"]]]
 
@@ -417,20 +417,20 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
             # 3. write to target DB
             update_control(staging, file_configs["target_table"], False)
-            
+
             with staging.connection.cursor() as cursor:
                 # clean all rows
                 cursor.execute(
                     f"TRUNCATE TABLE {file_configs['target_schema']}.{file_configs['target_table']}"
                 )
-                
+
                 # copy full table to target
                 staging.copy_from(
                     list(df.itertuples(index=False, name=None)),
                     target_schema=file_configs["target_schema"],
                     target_table=file_configs["target_table"]
                 )
-                
+
                 # validate count of rows
                 target_count = staging.get_row_count(
                     file_configs["target_schema"], file_configs["target_table"]
@@ -439,10 +439,10 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     raise RuntimeError(
                         f"Row count mismatch: Source({len(df)}) vs Target({target_count})"
                     )
-            
+
             staging.commit()
             update_control(staging, file_configs["target_table"], True)
-            
+
             # update status
             file_status["row_count"] = len(df)
             file_status["query_count"] = 1
