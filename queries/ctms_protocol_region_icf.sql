@@ -8,7 +8,7 @@ x.attrib_31 approval_dt, --
 b.name icf_name,
 x.attrib_07 version_no,
 b.appt_start_dt exp_dt,
-b.loc_desc comments,
+b.comments_long comments,
 b.created created_on_dt,
 b.last_upd changed_on_dt,
 'etl.user' AS etl_by,
