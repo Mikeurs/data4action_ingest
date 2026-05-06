@@ -96,8 +96,8 @@ UNION
 UNION
  SELECT ctms_site_submissions_icf.row_id,
     ctms_site_submissions_icf.study AS study_num,
-    ''::text AS region_name,
-    ctms_site_submissions_icf.site_num AS study_site_num,
+    ctms_site_submissions_icf.region_name AS region_name,
+    ctms_site_submissions_icf.study_site_num AS study_site_num,
     ''::text AS subject_id,
     ctms_site_submissions_icf.icf_level,
     ctms_site_submissions_icf.consent_type,
