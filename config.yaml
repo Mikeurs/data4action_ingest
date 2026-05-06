@@ -632,8 +632,8 @@ prod:
        active: true
   aws_file:
     - file_name: "project_visit.arrow"
-      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest"
-      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
+      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/prod/crts/projected_visit/all_study_latest"
+      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/prod/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
       target_table: "edc_project_visit"
       target_schema: "study_import"
       active: true
