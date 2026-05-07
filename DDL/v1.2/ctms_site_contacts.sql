@@ -1,0 +1,3 @@
+ALTER TABLE study_import.ctms_site_contacts
+ADD COLUMN row_created_datetime TIMESTAMP,
+ADD COLUMN row_last_upd_datetime TIMESTAMP;

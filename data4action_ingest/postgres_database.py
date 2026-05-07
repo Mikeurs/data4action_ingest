@@ -97,7 +97,7 @@ class PsycopgDatabase:
         cleaned_rows = []
         for rec in rows:
             cleaned = tuple(
-                None if (v is pd.NaT or (isinstance(v, str) and not v.strip())) else v
+                None if (v is pd.NaT or pd.isna(v) or (isinstance(v, str) and not v.strip())) else v
                 for v in rec
             )
             cleaned_rows.append(cleaned)

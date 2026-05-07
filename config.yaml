@@ -43,6 +43,10 @@ workbench:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -70,6 +74,14 @@ workbench:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_site_stock_detail.sql
+       target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
@@ -114,6 +126,46 @@ workbench:
        target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: true
+  aws_file:
+    - file_name: "project_visit.arrow"
+      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest"
+      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
+      target_table: "edc_project_visit"
+      target_schema: "study_import"
+      active: true
+      selected_columns:
+        - original: "Project"
+          rename: "study_name"
+        - original: "Country"
+          rename: "country"
+        - original: "Site Number"
+          rename: "site_number"
+        - original: "Subject Number"
+          rename: "subject_number"
+        - original: "Arm/Cohort"
+          rename: "arm_cohort"
+        - original: "Subject Status"
+          rename: "subject_status"
+        - original: "Folder Name"
+          rename: "folder_name"
+        - original: "Plan Visit Date"
+          rename: "plan_visit_date"
+        - original: "EDC Actual Visit Date"
+          rename: "edc_actual_visit_date"
+        - original: "Visit Window"
+          rename: "visit_window"
+        - original: "Visit Flag"
+          rename: "visit_category"
+        - original: "IRC Visit"
+          rename: "flag_irc_visit"
+        - original: "done_field"
+          rename: "visit_status"
+        - original: "ordinal"
+          rename: "folder_ordinal"
+        - original: "timepoint.ordinal"
+          rename: "timepoint_ordinal"
+        - original: "data_refreshed_date"
+          rename: "data_refreshed_date"
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -159,6 +211,10 @@ dev:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -186,6 +242,14 @@ dev:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_site_stock_detail.sql
+       target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
@@ -230,6 +294,46 @@ dev:
        target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: true
+  aws_file:
+    - file_name: "project_visit.arrow"
+      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest"
+      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
+      target_table: "edc_project_visit"
+      target_schema: "study_import"
+      active: true
+      selected_columns:
+        - original: "Project"
+          rename: "study_name"
+        - original: "Country"
+          rename: "country"
+        - original: "Site Number"
+          rename: "site_number"
+        - original: "Subject Number"
+          rename: "subject_number"
+        - original: "Arm/Cohort"
+          rename: "arm_cohort"
+        - original: "Subject Status"
+          rename: "subject_status"
+        - original: "Folder Name"
+          rename: "folder_name"
+        - original: "Plan Visit Date"
+          rename: "plan_visit_date"
+        - original: "EDC Actual Visit Date"
+          rename: "edc_actual_visit_date"
+        - original: "Visit Window"
+          rename: "visit_window"
+        - original: "Visit Flag"
+          rename: "visit_category"
+        - original: "IRC Visit"
+          rename: "flag_irc_visit"
+        - original: "done_field"
+          rename: "visit_status"
+        - original: "ordinal"
+          rename: "folder_ordinal"
+        - original: "timepoint.ordinal"
+          rename: "timepoint_ordinal"
+        - original: "data_refreshed_date"
+          rename: "data_refreshed_date"
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/data4action_ingest/logs
   fernet_key: /.fernet_key
@@ -275,6 +379,10 @@ test:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -302,6 +410,14 @@ test:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_site_stock_detail.sql
+       target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
@@ -346,6 +462,46 @@ test:
        target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: true
+  aws_file:
+    - file_name: "project_visit.arrow"
+      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest"
+      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/dev/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
+      target_table: "edc_project_visit"
+      target_schema: "study_import"
+      active: true
+      selected_columns:
+        - original: "Project"
+          rename: "study_name"
+        - original: "Country"
+          rename: "country"
+        - original: "Site Number"
+          rename: "site_number"
+        - original: "Subject Number"
+          rename: "subject_number"
+        - original: "Arm/Cohort"
+          rename: "arm_cohort"
+        - original: "Subject Status"
+          rename: "subject_status"
+        - original: "Folder Name"
+          rename: "folder_name"
+        - original: "Plan Visit Date"
+          rename: "plan_visit_date"
+        - original: "EDC Actual Visit Date"
+          rename: "edc_actual_visit_date"
+        - original: "Visit Window"
+          rename: "visit_window"
+        - original: "Visit Flag"
+          rename: "visit_category"
+        - original: "IRC Visit"
+          rename: "flag_irc_visit"
+        - original: "done_field"
+          rename: "visit_status"
+        - original: "ordinal"
+          rename: "folder_ordinal"
+        - original: "timepoint.ordinal"
+          rename: "timepoint_ordinal"
+        - original: "data_refreshed_date"
+          rename: "data_refreshed_date"
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/data4action_INGEST
   fernet_key: /.fernet_key
@@ -391,6 +547,10 @@ prod:
        target_table: "ctms_site_contacts"
        target_schema: "study_import"
        active: true
+     - file: queries/ctms_site_contacts_hist.sql
+       target_table: "ctms_site_contacts_hist"
+       target_schema: "study_import"
+       active: true
      - file: queries/ctms_study.sql
        target_table: "ctms_study"
        target_schema: "study_import"
@@ -418,6 +578,14 @@ prod:
        active: true
      - file: queries/irt_shipment.sql
        target_table: "irt_shipment"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_site_stock_detail.sql
+       target_table: "irt_site_stock_detail"
+       target_schema: "study_import"
+       active: true
+     - file: queries/irt_patient_visit.sql
+       target_table: "irt_patient_visit"
        target_schema: "study_import"
        active: true
     edc_cdp:
@@ -462,3 +630,43 @@ prod:
        target_table: "edc_audit_trail"
        target_schema: "study_import"
        active: true
+  aws_file:
+    - file_name: "project_visit.arrow"
+      file_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/prod/crts/projected_visit/all_study_latest"
+      bkp_path: "/mnt/usrfiles/dd_scripts/dm_query_quality_latency/prod/crts/projected_visit/all_study_latest/d4a_pipeline_bkp"
+      target_table: "edc_project_visit"
+      target_schema: "study_import"
+      active: true
+      selected_columns:
+        - original: "Project"
+          rename: "study_name"
+        - original: "Country"
+          rename: "country"
+        - original: "Site Number"
+          rename: "site_number"
+        - original: "Subject Number"
+          rename: "subject_number"
+        - original: "Arm/Cohort"
+          rename: "arm_cohort"
+        - original: "Subject Status"
+          rename: "subject_status"
+        - original: "Folder Name"
+          rename: "folder_name"
+        - original: "Plan Visit Date"
+          rename: "plan_visit_date"
+        - original: "EDC Actual Visit Date"
+          rename: "edc_actual_visit_date"
+        - original: "Visit Window"
+          rename: "visit_window"
+        - original: "Visit Flag"
+          rename: "visit_category"
+        - original: "IRC Visit"
+          rename: "flag_irc_visit"
+        - original: "done_field"
+          rename: "visit_status"
+        - original: "ordinal"
+          rename: "folder_ordinal"
+        - original: "timepoint.ordinal"
+          rename: "timepoint_ordinal"
+        - original: "data_refreshed_date"
+          rename: "data_refreshed_date"
