@@ -1,2 +1,0 @@
-ALTER TABLE study_import.ctms_site_submissions_icf
-RENAME COLUMN site_num TO region_name

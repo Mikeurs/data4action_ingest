@@ -120,7 +120,7 @@ SELECT
     CASE WHEN AEACN_DR9 = 1 THEN 'Dose reduced, ' ELSE '' END ||
     CASE WHEN AEACN_DW9 = 1 THEN 'Drug withdrawn, ' ELSE '' END ||
     CASE WHEN AEACN_DI9 = 1 THEN 'Drug interrupted, ' ELSE '' END ||
-    CASE WHEN AEACN_RD9 = 1 THEN 'Dose rate reduced, ' ELSE '' END ||
+    -- CASE WHEN AEACN_RD9 = 1 THEN 'Dose rate reduced, ' ELSE '' END ||
     CASE WHEN AEACN_NA9 = 1 THEN 'Not applicable, ' ELSE '' END,
     ', '
   ) AS DERIVED_ACTION_TAKEN_IP9,
