@@ -23,12 +23,4 @@ WHERE (STUDY_NAME IN ('BGB-16673-104(PROD)', 'BGB-3111-309(PROD)', 'BGB-58067-10
     )
     -- action for subject
     OR (AUDIT_ACTION = 'DataPage created.' AND FORM_NAME = 'Subject')
-    -- action for rsrcsum
-    OR (
-      (AUDIT_ACTION_TYPE IN ('Entered', 'EnteredWithChangeCode'))
-      AND (FORM_NAME IN ('Response Assessment Summary', 'Response Assessment Summary - RANO 2.0'))
-      AND NOT (TRIM(FOLDER_NAME) IN ('Screening', 'Response Assessment EOT') OR FOLDER_NAME LIKE 'Unscheduled Response Assessments%')
-      AND (FIELD_NAME IN ('IMGYN', 'RANO_PROCCUR', 'IMGYN2'))
-      AND (TRIM(AUDIT_ACTION) LIKE 'User entered No%' OR TRIM(AUDIT_ACTION) LIKE 'User entered  No%')
-    )
   )
